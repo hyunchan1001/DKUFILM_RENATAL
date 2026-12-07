@@ -1425,9 +1425,11 @@ const demo=()=>{
 {const L=[...new Set(Object.values(PHOTOS).map(f=>f[2]+(f[3]?" · "+f[3]:"")))];if(L.length){$("credits").hidden=false;$("creditList").innerHTML=L.map(t=>`<li>${esc(t)}</li>`).join("")}}
 /* ---------- boot ---------- */
 {let cur=today();setInterval(()=>{if(today()!==cur){cur=today();["from","useFrom","to"].forEach(k=>$(k).min=cur);render()}},60000)}
-demo();route();
 const cfg=window.FIREBASE_CONFIG||{};
 const ready=!!(window.firebase&&cfg.apiKey&&!/^여기에/.test(cfg.apiKey));
+// example data only in preview mode; the real site starts empty until the login and data arrive
+if(!ready)demo();
+route();
 if(!ready)note("미리보기 모드: 예시 신청이며 저장되지 않아요. firebase-config.js를 채우면 실제로 저장되고 모두가 같은 목록을 써요.");
 else{
   note("로그인 확인 중…");

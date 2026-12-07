@@ -34,6 +34,42 @@ h1{font-size:clamp(30px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;margi
 .gate .panel{max-width:420px;width:100%;text-align:center}
 .gate h2{font-size:26px}
 .gate .seg{display:flex;gap:6px;margin:6px 0 16px}.gate .seg button{flex:1;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;font:inherit;font-size:15px}.gate .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gate form{text-align:left}
+.cal{margin-bottom:18px}
+.calh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.calh b{font-size:20px;min-width:118px;text-align:center}
+.calh .nv{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+.seg2{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{border:0;background:transparent;color:var(--ink);padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-bottom:8px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cgrid .wd{font-size:12px;color:var(--mute);text-align:center;padding:2px 0}
+.cd{min-height:96px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px;display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer;font:inherit;overflow:hidden;min-width:0}
+.cd .dn{font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:2px}
+.cd.past{opacity:.55}
+.cd.today{outline:2px solid var(--blue);outline-offset:-1px}
+.cd.red{background:var(--redT);border-color:var(--red)}
+.cd.amb{background:var(--ambT);border-color:var(--amb)}
+.cd .fl{font-size:10px;font-weight:800}.cd.red .fl{color:var(--red)}.cd.amb .fl{color:var(--amb)}
+.bk{font-size:11px;line-height:1.4;padding:0 5px;border-radius:5px;background:var(--blue);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--blue)}
+.bk.pend{background:transparent;color:var(--amb);border:1px dashed var(--amb)}
+.bk.late{background:var(--red);border-color:var(--red)}
+.bk.mine{font-weight:800;text-decoration:underline}
+.more{font-size:11px;color:var(--mute)}
+.gtab{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.gtab table{border-collapse:collapse;font-size:12px}
+.gtab th,.gtab td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:28px;height:28px;text-align:center;padding:0 2px;font-weight:400}
+.gtab th.it{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;min-width:170px;max-width:220px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.gtab th.we{color:var(--red)}.gtab th.td{background:var(--blue);color:#fff}
+.gtab td.on{background:var(--blueT);cursor:pointer}
+.gtab td.amb{background:var(--ambT);color:var(--amb);font-weight:700;cursor:pointer}
+.gtab td.red{background:var(--redT);color:var(--red);font-weight:800;cursor:pointer}
+.dd{display:grid;gap:6px}.dd h4{margin:6px 0 0;font-size:14px}
+.dd .ln{font-size:14px;padding:6px 8px;border-radius:8px;background:var(--blueT)}
+.dd .ln.red{background:var(--redT)}.dd .ln.amb{background:var(--ambT)}
+.li .warn.amb{color:var(--amb)}.li .hand{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+@media(max-width:640px){.cd .fl{display:none}.cd{min-height:70px;padding:3px}.bk{font-size:10px;padding:0 3px}.calh .seg2{margin-left:0}}
 .who{display:flex;gap:8px;align-items:center;font-size:14px;color:#d6dcff;margin-top:10px}
 .who button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
 .note{margin-top:14px;font-size:14px;background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;display:none}
@@ -333,6 +369,7 @@ dialog h3.dt{margin:0;font-size:22px}
 </div></section>
 
 <section class="band view" id="v-list"><div class="wrap">
+  <div class="panel cal" id="cal"></div>
   <div class="tools">
     <div class="chips" id="stChips" role="group" aria-label="상태"></div>
     <input class="search" id="q2" type="search" placeholder="이름, 학번, 작품명, 장비 검색" aria-label="신청 검색">
@@ -862,7 +899,7 @@ const DEFAULT_LIC=["Camera|Canon C300 (2 set)","Camera|Nikon ZR (2 set)","Lens|Z
 let licKeys=new Set(DEFAULT_LIC),licMap={},members={},demoLic=false,customPh={},admins={},roster={},fbAuth=null,mySid="",pending=null,licDraft=null,licQ="";
 
 let db=null,me=null,admin=false,live=false;
-let inv=DEFAULT.slice(),apps=[],decs={};
+let inv=DEFAULT.slice(),apps=[],decs={},pubHolds={},calM="",calV="cal",clashKey="";
 let cart=store.get("eqCart",{});
 let shopK="camera",brand="all",sort="base",q="",st="all",q2="",draft=null,mCat="all",prodId=null,pick={},view="shop";
 
@@ -872,7 +909,36 @@ const endOf=d=>d.to<today()?"9999-12-31":d.to;
 const held=(id,from,to,skip)=>active().reduce((s,d)=>d.rid===skip||!(d.from<=to&&endOf(d)>=from)?s:s+(d.items||[]).filter(x=>x.id===id).reduce((a,x)=>a+(+x.qty||0),0),0);
 const avail=(it,from,to,skip)=>it.q==null?Infinity:it.q-held(it.id,from||today(),to||today(),skip);
 const holders=id=>active().filter(d=>d.from<=today()&&(d.items||[]).some(x=>x.id===id)).map(d=>d.name);
-const records=()=>{const m={};apps.forEach(a=>m[a.rid]={rid:a.rid,a,d:decs[a.rid]});Object.values(decs).forEach(d=>{if(!m[d.rid])m[d.rid]={rid:d.rid,a:null,d}});return Object.values(m)};
+const records=()=>{const m={};apps.forEach(a=>m[a.rid]={rid:a.rid,a,d:decs[a.rid]});Object.values(decs).forEach(d=>{if(!m[d.rid])m[d.rid]={rid:d.rid,a:null,d}});Object.values(pubHolds).forEach(h=>{if(!m[h.rid])m[h.rid]={rid:h.rid,a:null,d:null,h}});return Object.values(m)};
+const rx=r=>r.a||r.d||r.h;
+/* ---------- bookings by day: calendar, period stock, approval check ----------
+   A booking holds its gear from the loan day up to (not including) the return day,
+   so returning and lending the same item on one day is a hand-off, not a clash.
+   A one-day loan holds that day; an overdue loan holds through today. Pending requests count too. */
+const nextDay=x=>{const d=new Date(x+"T00:00:00");d.setDate(d.getDate()+1);return ymd(d)};
+const dayList=(a,b)=>{const r=[];for(let d=a;d&&d<=b&&r.length<370;d=nextDay(d))r.push(d);return r};
+const bookings=()=>{const out=[];records().forEach(r=>{const st0=status(r);if(st0==="rej"||st0==="done")return;const x=rx(r);if(!x||!x.from||!x.to)return;out.push({rid:r.rid,name:x.name||"",title:x.title||"작품명 없음",from:x.from,to:x.to,items:x.items||[],pend:st0==="wait",late:st0==="late",mine:!!(r.a&&r.a.uid===me)||x.uid===me,phone:r.a&&r.a.phone||""})});return out};
+const occ=(b,d)=>b.late?(d>=b.from&&d<=today()):b.from===b.to?d===b.from:(d>=b.from&&d<b.to);
+const shownOn=(b,d)=>d>=b.from&&d<=(b.late?(today()>b.to?today():b.to):b.to);
+const useOn=(id,d,bs)=>{let all=0,ok=0;const who=[];bs.forEach(b=>{if(!occ(b,d))return;const q=b.items.filter(x=>x.id===id).reduce((a,x)=>a+(+x.qty||0),0);if(!q)return;all+=q;if(!b.pend)ok+=q;who.push({b,q})});return{all,ok,who}};
+const whoTxt=w=>w.map(x=>`「${x.b.title}」 ×${x.q}${x.b.pend?" (대기)":""}`).join(", ");
+const dayInfo=(d,bs)=>{
+  const on=bs.filter(b=>shownOn(b,d)),ids=new Set();on.forEach(b=>b.items.forEach(x=>ids.add(x.id)));
+  const short=[];let lvl="";
+  ids.forEach(id=>{const it=inv.find(x=>x.id===id);if(!it||it.q==null)return;const u=useOn(id,d,bs);if(u.all>it.q){const l=u.ok>it.q?"red":"amb";short.push({it,u,l});if(l==="red"||!lvl)lvl=l}});
+  const hand=[];on.filter(b=>!b.late&&b.from<b.to&&b.to===d).forEach(a=>on.filter(b=>b.from===d&&b.rid!==a.rid).forEach(b=>{const com=a.items.filter(x=>b.items.some(y=>y.id===x.id)).map(x=>x.label);if(com.length)hand.push({a,b,com})}));
+  return{on,short,lvl,hand};
+};
+// worst clash for each limited item of a request over its period (other bookings only)
+const periodShort=(req,skip)=>{
+  const bs=bookings().filter(b=>b.rid!==skip&&b.rid!==req.rid),self={from:req.from,to:req.to,late:false};
+  const ds=dayList(req.from,req.to).filter(d=>occ(self,d)),out=[];
+  (req.items||[]).forEach(i=>{const it=inv.find(x=>x.id===i.id);if(!it||it.q==null)return;const n=+i.qty||0;let w=null;
+    ds.forEach(d=>{const u=useOn(it.id,d,bs),lvl=u.ok+n>it.q?"red":u.all+n>it.q?"amb":"";if(!lvl)return;const left=Math.max(0,lvl==="red"?it.q-u.ok:it.q-u.all);if(!w||(lvl==="red"&&w.lvl!=="red")||(lvl===w.lvl&&left<w.left))w={it,n,lvl,left,day:d,who:u.who}});
+    if(w)out.push(w)});
+  return out;
+};
+const handIn=(from,id)=>bookings().filter(b=>!b.late&&b.from<b.to&&b.to===from&&b.items.some(x=>x.id===id)).map(b=>"「"+b.title+"」");
 const status=r=>{const d=r.d;if(!d)return"wait";if(d.state==="rejected")return"rej";if(d.state==="returned")return"done";const t=today();return d.to<t?"late":d.from>t?"soon":"out"};
 /* merged products: several groups shown as one product, each group keeps its own rows */
 const groupOf=it=>it.c==="SCRIM"?"SCRIM (스크림)":it.c==="Cloth"?"Cloth (천·크로마키)":it.c==="Stand"&&(it.g==="Arm"||it.g==="Head")?"Arm & Head":it.g;
@@ -910,7 +976,8 @@ $("actNo").addEventListener("click",()=>$("dAct").close());
 $("fAct").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("actOk");b.disabled=true;try{await actFn();$("dAct").close()}catch(e){$("actErr").textContent=errMsg(e)}b.disabled=false});
 const saveCart=()=>{store.set("eqCart",cart);header()};
 /* add one set of product p into map m (cart or pick); returns {added, limited} */
-const addSet=(p,m)=>{let added=0,lim=false;p.items.forEach(it=>{const max=it.q==null?99:Math.max(0,avail(it)),u=it.q==null?1:setUnit(p,it),cur=m[it.id]||0,v=Math.min(max,cur+u);if(cur+u>max)lim=true;if(v>cur){m[it.id]=v;added+=v-cur}});return {added,lim}};
+const addSet=(p,m)=>{let added=0,lim=false,short=false;p.items.forEach(it=>{const max=it.q==null?99:it.q,u=it.q==null?1:setUnit(p,it),cur=m[it.id]||0,v=Math.min(max,cur+u);if(cur+u>max)lim=true;if(v>cur){m[it.id]=v;added+=v-cur}if(it.q!=null&&v>Math.max(0,avail(it)))short=true});return {added,lim,short}};
+const SHORT_T="⚠ 지금 대여 가능한 수량보다 많아요. 담을 수는 있고, 겹치는 날은 달력에 빨갛게 표시돼요.";
 
 /* ---------- the school form, as a sheet ---------- */
 const WD="일월화수목금토";
@@ -1013,7 +1080,7 @@ const shop=()=>{
     const ps=pstat(p),n=inCart(p),single=p.items.length===1&&!p.items[0].n,L=isLic(p),lock=L&&!hasLic();
     const sub=single?(p.items[0].q!=null?`보유 ${p.items[0].q}개`:""):`구성품 ${p.items.length}종`;
     if(lock)return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,`<span class="pill lic">🔒 LICENSE</span>`)}<div class="cb"><span class="br">${esc(p.c)}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a><a class="btn ghost sm add1" href="#license">🔒 라이센스 필요</a></div>`;
-    return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,(L?`<span class="pill lic">🔒 LICENSE</span>`:"")+(n?`<span class="pill inc">담음 ${n}</span>`:""))}<div class="cb"><span class="br">${esc(p.c)}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a>${p.merged?`<a class="btn ghost sm add1" href="#p-${esc(p.id)}">골라 담기 ›</a>`:`<button type="button" class="btn ghost sm add1" data-add1="${esc(p.id)}" ${ps.av<=0?"disabled":""} aria-label="${esc(p.g)} 1세트 담기">+ 1세트 담기</button>`}</div>`;
+    return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,(L?`<span class="pill lic">🔒 LICENSE</span>`:"")+(n?`<span class="pill inc">담음 ${n}</span>`:""))}<div class="cb"><span class="br">${esc(p.c)}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a>${p.merged?`<a class="btn ghost sm add1" href="#p-${esc(p.id)}">골라 담기 ›</a>`:`<button type="button" class="btn ghost sm add1" data-add1="${esc(p.id)}" ${ps.tot<=0?"disabled":""} aria-label="${esc(p.g)} 1세트 담기">+ 1세트 담기</button>`}</div>`;
   };
   const norm2=list.filter(p=>!isLic(p)),lics=list.filter(isLic);
   const licRow=lics.length?`<section class="licrow" aria-label="라이센스 장비"><div class="lich"><b>🔒 라이센스 장비 ${lics.length}</b><span>${hasLic()?"라이센스가 확인돼서 담을 수 있어요.":"촬영 라이센스 보유자만 대여할 수 있어요. 옆으로 넘겨 보세요."}</span></div><div class="lics">${lics.map(cardOf).join("")}</div></section>`:"";
@@ -1035,9 +1102,9 @@ const item=()=>{
   const rows=p.items.map(it=>{
     const gh=p.merged&&it.n&&it.g!==lastG?`<tr class="grp"><td colspan="3">${esc(it.g)}</td></tr>`:"";lastG=it.n?it.g:null;
     const nm=p.merged?(it.n||it.g):(it.n||"수량");
-    const a=avail(it),h=holders(it.id),max=it.q==null?99:Math.max(0,a),v=pick[it.id]||0;
+    const a=avail(it),h=holders(it.id),max=it.q==null?99:it.q,v=pick[it.id]||0;
     const num=it.q==null?`<span class="of">수량 변동</span>`:`<span class="av ${a<=0?"zero":a<it.q?"low":""}">${Math.max(0,a)}</span><span class="of"> / ${it.q}</span>`;
-    return gh+`<tr><td>${esc(nm)}${h.length?`<span class="who">대출: ${esc(h.slice(0,2).join(", "))}${h.length>2?` 외 ${h.length-2}`:""}</span>`:""}</td><td class="n">${num}</td><td class="n"><span class="step"><button type="button" data-pm="${esc(it.id)}" data-d="-1" ${v<=0?"disabled":""} aria-label="${esc(label(it))} 빼기">−</button><span>${v}</span><button type="button" data-pm="${esc(it.id)}" data-d="1" ${v>=max?"disabled":""} aria-label="${esc(label(it))} 더하기">+</button></span></td></tr>`;
+    return gh+`<tr><td>${esc(nm)}${h.length?`<span class="who">대출: ${esc(h.slice(0,2).join(", "))}${h.length>2?` 외 ${h.length-2}`:""}</span>`:""}${it.q!=null&&v>Math.max(0,a)?`<span class="who" style="color:var(--amb)">⚠ 지금 가능 ${Math.max(0,a)}개 · 겹침으로 표시돼요</span>`:""}</td><td class="n">${num}</td><td class="n"><span class="step"><button type="button" data-pm="${esc(it.id)}" data-d="-1" ${v<=0?"disabled":""} aria-label="${esc(label(it))} 빼기">−</button><span>${v}</span><button type="button" data-pm="${esc(it.id)}" data-d="1" ${v>=max?"disabled":""} aria-label="${esc(label(it))} 더하기">+</button></span></td></tr>`;
   }).join("");
   const changed=p.items.some(i=>(pick[i.id]||0)!==(cart[i.id]||0));
   const picked=p.items.some(i=>pick[i.id]);
@@ -1046,7 +1113,7 @@ const item=()=>{
     <span class="hint">${esc(p.c)}${isSet(p)?" · SET":""}</span><h2>${esc(p.g)}</h2><span class="stt ${ps.cls}">${esc(ps.t)}</span>
     ${isLic(p)?`<div class="licnote">🔒 <b>라이센스 보유자 전용 장비</b>예요. ${hasLic()?"내 라이센스가 확인됐어요.":`라이센스가 없으면 담을 수 없어요. <a href="#license">내 라이센스 확인</a>`}</div>`:""}<table class="comp"><tbody>${rows}</tbody></table>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${p.merged?"":`<button class="btn ghost" data-set="1" ${isLic(p)&&!hasLic()?"disabled":""}>+ 1세트 추가</button>`}<button class="btn" data-put="1" ${changed&&!(isLic(p)&&!hasLic()&&picked)?"":"disabled"} style="flex:1">${picked||!changed?"장바구니 담기":"장바구니에서 빼기"}</button>${Object.keys(cart).length?`<a class="btn ghost" href="#apply">장바구니 · 신청서 보기</a>`:""}</div>
-    <div class="guide">숫자는 <b>오늘 대여 가능</b> / 보유 수량이에요. 담은 뒤 장바구니에서 대출 기간과 신청자 정보를 입력하면 학교 양식의 사용신청서가 자동으로 만들어지고, 조교 확인 후 대출이 확정됩니다.</div>
+    <div class="guide">숫자는 <b>오늘 대여 가능</b> / 보유 수량이에요. 가능 수량이 모자라도 담을 수 있어요. 겹치는 날은 <a href="#list">신청·대출 목록</a> 달력에 빨갛게 표시돼서 조교와 조율할 수 있어요. 담은 뒤 장바구니에서 대출 기간과 신청자 정보를 입력하면 학교 양식의 사용신청서가 자동으로 만들어지고, 조교 확인 후 대출이 확정됩니다.</div>
   </div></div>`;
 };
 
@@ -1060,9 +1127,9 @@ const cartIds=()=>Object.keys(cart).filter(id=>inv.some(i=>i.id===id));
 const cartList=()=>{
   const from=$("from").value,to=$("to").value,ids=cartIds();
   $("cartList").innerHTML=ids.length?FORM.map(s=>{
-    const its=ids.map(id=>inv.find(i=>i.id===id)).filter(it=>formOf(it.c)===s.k);
+    const its=ids.map(id=>inv.find(i=>i.id===id)).filter(it=>formOf(it.c)===s.k);const clash={};if(from&&to&&from<=to)periodShort({from,to,items:its.map(it=>({id:it.id,qty:cart[it.id]}))},null).forEach(w=>clash[w.it.id]=w);
     if(!its.length)return"";
-    return `<div class="sec"><h4>${esc(s.l)}</h4>${its.map(it=>{const a=avail(it,from,to);return `<div class="li"><span>${esc(label(it))}</span><input class="q" type="number" min="1" max="${it.q==null?99:Math.max(1,a)}" value="${cart[it.id]}" data-q="${esc(it.id)}" aria-label="${esc(label(it))} 수량"><button type="button" class="x" data-rm="${esc(it.id)}" aria-label="${esc(label(it))} 빼기">×</button>${it.q!=null&&cart[it.id]>a?`<span class="warn">이 기간에는 ${Math.max(0,a)}개만 대여 가능해요.</span>`:""}</div>`}).join("")}</div>`;
+    return `<div class="sec"><h4>${esc(s.l)}</h4>${its.map(it=>{const a=avail(it,from,to);const w=clash[it.id],h=it.q!=null&&from?handIn(from,it.id):[];return `<div class="li"><span>${esc(label(it))}</span><input class="q" type="number" min="1" max="${it.q==null?99:Math.max(1,it.q)}" value="${cart[it.id]}" data-q="${esc(it.id)}" aria-label="${esc(label(it))} 수량"><button type="button" class="x" data-rm="${esc(it.id)}" aria-label="${esc(label(it))} 빼기">×</button>${w?(w.lvl==="red"?`<span class="warn">⚠ ${esc(md(w.day))}에 이미 승인된 대출 때문에 ${w.left}개만 남아요 · ${esc(whoTxt(w.who))}</span>`:`<span class="warn amb">⚠ 승인 대기 중인 신청과 겹쳐요 · ${esc(md(w.day))}에 ${w.left}개 남음 · ${esc(whoTxt(w.who))}. 조교가 조율해요.</span>`):""}${h.length?`<span class="hand">🔁 ${esc(h.join(", "))} 팀이 대출일에 반납해요 (같은 날 인계)</span>`:""}</div>`}).join("")}</div>`;
   }).join(""):`<div class="empty">장바구니가 비어 있어요. <a href="#camera">장비 둘러보기</a>에서 담아 주세요.</div>`;
   staff();preview();
 };
@@ -1078,6 +1145,7 @@ const readForm=()=>{
 };
 const preview=()=>{$("preview").innerHTML=paper(readForm(),null,true)};
 $("fApply").addEventListener("input",preview);
+["from","to"].forEach(k=>$(k).addEventListener("change",()=>{clashKey="";if(view==="apply")cartList()}));
 $("fApply").addEventListener("change",preview);
 $("fApply").addEventListener("submit",async ev=>{
   ev.preventDefault();
@@ -1088,8 +1156,8 @@ $("fApply").addEventListener("submit",async ev=>{
   if(app.useFrom<app.from||app.to<app.useFrom)return err("날짜 순서를 확인해 주세요: 대출일 ≤ 사용 시작 ≤ 사용 종료.");
   if(app.from<today())return err("대출일은 오늘 이후로 골라 주세요.");
   if(!app.items.length)return err("장바구니에 장비를 한 개 이상 담아 주세요.");
-  const over=app.items.map(x=>inv.find(i=>i.id===x.id)).find(it=>it.q!=null&&cart[it.id]>avail(it,app.from,app.to));
-  if(over)return err(label(over)+"의 신청 수량이 기간 중 대여 가능 수량보다 많아요.");
+  const cl=periodShort(app,null),ckey=JSON.stringify([app.from,app.to,app.items.map(i=>[i.id,i.qty])]);
+  if(cl.length&&clashKey!==ckey){clashKey=ckey;return err((cl.some(c=>c.lvl==="red")?"⚠ 이미 승인된 대출과 겹쳐 수량이 모자라는 장비가 있어요: ":"⚠ 승인 대기 중인 다른 신청과 겹치는 장비가 있어요: ")+cl.map(c=>label(c.it)).join(", ")+". 날짜나 장비를 바꾸거나, 그래도 신청하려면 ‘신청서 제출’을 한 번 더 누르세요. 조교가 승인할 때 조율해요.")}
   if(!app.agreed)return err("분실·파손 책임에 동의해야 제출할 수 있어요.");
   const lk=app.items.map(x=>inv.find(i=>i.id===x.id)).find(it=>it&&itemLic(it));
   if(lk&&!hasLic())return err("🔒 "+lk.g+"은(는) 라이센스 보유자만 빌릴 수 있어요. 장바구니에서 빼거나 라이센스를 먼저 등록하세요.");
@@ -1101,10 +1169,11 @@ $("fApply").addEventListener("submit",async ev=>{
       if(!me)throw{msg:"로그인 정보를 확인할 수 없어 제출할 수 없어요."};
       const mine=apps.filter(a=>a.uid===me).map(({uid,...x})=>x);
       await db.doc("apps/"+me).set({list:[...mine,app]});
+      db.doc("holds/"+app.rid).set(pub({...app,uid:me})).catch(()=>{});
       if(!members[me]||members[me].sid!==app.sid||members[me].name!==app.name)db.doc("members/"+me).set({sid:app.sid,name:app.name,grade:app.grade,at:Date.now()},{merge:true}).catch(()=>{});
       apps=[...apps.filter(a=>a.rid!==app.rid),{...app,uid:me}];
     }else apps.push({...app,uid:me});
-    cart={};saveCart();$("title").value="";$("agree").checked=false;
+    cart={};saveCart();clashKey="";$("title").value="";$("agree").checked=false;
     toast("신청서를 제출했어요. 조교 확인을 기다려 주세요.");location.hash="#list";setTimeout(()=>{showPaper(app.rid);$("paperHint").textContent="제출 완료! 조교가 확인하면 서명란이 채워져요."},120);
   }catch(e){err(errMsg(e))}
   b.disabled=false;
@@ -1115,15 +1184,15 @@ const stChips=()=>{$("stChips").innerHTML=[["all","전체"],["wait","승인 대�
 const reqs=()=>{
   const ql=q2.trim().toLowerCase(),ord={late:0,wait:1,out:2,soon:3,done:4,rej:5};
   const rs=records().filter(r=>{
-    const s=status(r),x=r.a||r.d;
+    const s=status(r),x=rx(r);
     if(st==="now"&&!["out","soon"].includes(s))return false;
     if(!["all","now"].includes(st)&&s!==st)return false;
     return !ql||[x.name,x.sid,x.title,...(x.items||[]).map(i=>i.label)].join(" ").toLowerCase().includes(ql);
-  }).sort((a,b)=>ord[status(a)]-ord[status(b)]||String((a.a||a.d).from).localeCompare(String((b.a||b.d).from)));
+  }).sort((a,b)=>ord[status(a)]-ord[status(b)]||String(rx(a).from).localeCompare(String(rx(b).from)));
   $("reqs").innerHTML=rs.length?rs.map(card).join(""):`<div class="empty">${records().length?"조건에 맞는 신청이 없어요.":"아직 신청이 없어요. 장비를 담아 첫 신청서를 내 보세요."}</div>`;
 };
 const card=r=>{
-  const x=r.a||r.d,s=status(r),d=r.d,mine=r.a&&r.a.uid===me;
+  const x=rx(r),s=status(r),d=r.d,mine=r.a&&r.a.uid===me;
   const items=FORM.map(sc=>{const its=(x.items||[]).filter(i=>formOf(i.c)===sc.k);return its.length?`<li><b>${esc(sc.l)}</b>${its.map(i=>esc(i.label)+" ×"+esc(i.qty)).join(", ")}</li>`:""}).join("");
   let notes="";
   if(d&&d.state==="rejected")notes=`<div class="meta">반려 사유: ${esc(d.memo||"-")}</div>`;
@@ -1139,16 +1208,17 @@ const find=id=>records().find(r=>r.rid===id);
 const pub=a=>({rid:a.rid,uid:a.uid,name:a.name,sid:a.sid,grade:a.grade,use:a.use,title:a.title,from:a.from,useFrom:a.useFrom||a.from,to:a.to,prof:a.prof||"",items:a.items,at0:a.at||0});
 const showPaper=id=>{
   const r=find(id);if(!r)return;
-  const a=r.a?{...r.a}:{...r.d,rid:r.rid,at:r.d.at0,phone:null};
+  const src=r.d||r.h,a=r.a?{...r.a}:{...src,rid:r.rid,at:src.at0,phone:null};
   $("paperHint").textContent=r.a?"":"연락처와 스태프 정보는 신청자 본인과 조교만 볼 수 있어요.";
   $("paperBody").innerHTML=paper(a,r.d,false);$("dPaper").showModal();
 };
 const approve=id=>{
   const r=find(id);if(!r||!r.a)return;const a=r.a;
-  const short=(a.items||[]).map(i=>{const it=inv.find(x=>x.id===i.id);if(!it||it.q==null)return null;const av=avail(it,a.from,a.to,id);return i.qty>av?`${esc(i.label)}: 신청 ${esc(i.qty)}, 가용 ${Math.max(0,av)}`:null}).filter(Boolean);
-  act("승인 · 대출 확정",`<p style="margin:0">${esc(a.name)} (${esc(a.sid)}) · ${esc(a.title)}<br>${esc(md(a.from))} → ${esc(md(a.to))}</p>${(a.items||[]).some(i=>{const it=inv.find(x=>x.id===i.id);return it&&itemLic(it)})&&!licMap[a.uid]?`<p class="err" style="margin:0">⚠ 라이센스 장비가 들어 있는데 신청자에게 라이센스가 등록돼 있지 않아요.</p>`:""}${short.length?`<p class="err" style="margin:0">재고 부족: ${short.join(" / ")}</p>`:`<p class="hint">신청 기간에 모든 장비의 수량이 충분해요.</p>`}<label class="agree" style="color:var(--ink)"><input type="checkbox" id="actProf" checked> 지도교수 허가를 확인했습니다</label><label>메모 (선택)<input id="actMemo" maxlength="80" placeholder="예: 배터리 완충 상태로 출고"></label>`,"대출 확정",false,async()=>{
+  const cl=periodShort(a,id),red=cl.filter(c=>c.lvl==="red"),amb=cl.filter(c=>c.lvl==="amb");
+  const clHtml=(red.length?`<div class="dd"><div class="ln red"><b>⚠ 승인하면 수량이 모자라요</b>${red.map(c=>`<br>${esc(label(c.it))}: ${esc(md(c.day))}에 ${c.left}개 남음, 신청 ${c.n}개 · ${esc(whoTxt(c.who))}`).join("")}</div></div>`:"")+(amb.length?`<div class="dd"><div class="ln amb"><b>승인 대기 중인 다른 신청과 겹쳐요</b> — 이걸 승인하면 그 신청은 모자라게 돼요.${amb.map(c=>`<br>${esc(label(c.it))}: ${esc(md(c.day))} · ${esc(whoTxt(c.who))}`).join("")}</div></div>`:"");
+  act("승인 · 대출 확정",`<p style="margin:0">${esc(a.name)} (${esc(a.sid)}) · ${esc(a.title)}<br>${esc(md(a.from))} → ${esc(md(a.to))}</p>${(a.items||[]).some(i=>{const it=inv.find(x=>x.id===i.id);return it&&itemLic(it)})&&!licMap[a.uid]?`<p class="err" style="margin:0">⚠ 라이센스 장비가 들어 있는데 신청자에게 라이센스가 등록돼 있지 않아요.</p>`:""}${clHtml||`<p class="hint">신청 기간에 다른 예약과 겹치지 않아요. 모든 장비의 수량이 충분해요.</p>`}<label class="agree" style="color:var(--ink)"><input type="checkbox" id="actProf" checked> 지도교수 허가를 확인했습니다</label><label>메모 (선택)<input id="actMemo" maxlength="80" placeholder="예: 배터리 완충 상태로 출고"></label>`,"대출 확정",false,async()=>{
     const d={...pub(a),state:"out",profOk:$("actProf").checked,memo:$("actMemo").value.trim(),at:Date.now()};
-    if(live)await db.doc("decisions/"+id).set(d);else{decs[id]=d;render()}
+    if(live){await db.doc("decisions/"+id).set(d);db.doc("holds/"+id).delete().catch(()=>{})}else{decs[id]=d;delete pubHolds[id];render()}
     toast("대출을 확정했어요.");
   });
 };
@@ -1157,7 +1227,7 @@ const reject=id=>{
   act("신청 반려",`<p style="margin:0">${esc(r.a.name)} · ${esc(r.a.title)}</p><label>반려 사유<input id="actMemo" maxlength="80" placeholder="예: 해당 기간 C300 대출 불가"></label>`,"반려",true,async()=>{
     const memo=$("actMemo").value.trim();if(!memo)throw{msg:"반려 사유를 적어 주세요."};
     const d={...pub(r.a),state:"rejected",memo,at:Date.now()};
-    if(live)await db.doc("decisions/"+id).set(d);else{decs[id]=d;render()}
+    if(live){await db.doc("decisions/"+id).set(d);db.doc("holds/"+id).delete().catch(()=>{})}else{decs[id]=d;delete pubHolds[id];render()}
     toast("반려했어요.");
   });
 };
@@ -1173,10 +1243,38 @@ const cancel=id=>{
   const r=find(id);if(!r||!r.a)return;
   act("신청 취소",`<p style="margin:0">${esc(r.a.title)} 신청을 취소할까요?</p>`,"신청 취소",true,async()=>{
     if(decs[id])throw{msg:"이미 조교가 처리한 신청이에요."};
-    if(live){const mine=apps.filter(a=>a.uid===me&&a.rid!==id).map(({uid,...x})=>x);await db.doc("apps/"+me).set({list:mine})}
+    if(live){const mine=apps.filter(a=>a.uid===me&&a.rid!==id).map(({uid,...x})=>x);await db.doc("apps/"+me).set({list:mine});db.doc("holds/"+id).delete().catch(()=>{})}
     else{apps=apps.filter(a=>a.rid!==id);render()}
     toast("신청을 취소했어요.");
   });
+};
+
+/* ---------- calendar ---------- */
+const shiftM=(ym,k)=>{const [y,m]=ym.split("-").map(Number);const d=new Date(y,m-1+k,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)};
+const calView=()=>{
+  if(!calM)calM=today().slice(0,7);
+  const [Y,M]=calM.split("-").map(Number),n=new Date(Y,M,0).getDate(),first=new Date(Y,M-1,1).getDay(),t=today();
+  const ds=[];for(let i=1;i<=n;i++)ds.push(`${Y}-${pad(M)}-${pad(i)}`);
+  const bs=bookings(),info={};ds.forEach(d=>info[d]=dayInfo(d,bs));
+  const nRed=ds.filter(d=>info[d].lvl==="red").length,nAmb=ds.filter(d=>info[d].lvl==="amb").length;
+  let body;
+  if(calV==="cal"){
+    body=`<div class="cgrid">${[...WD].map((w,i)=>`<div class="wd"${i===0?' style="color:var(--red)"':""}>${w}</div>`).join("")}${"<div></div>".repeat(first)}${ds.map((d,i)=>{const f=info[d],on=f.on.sort((a,b)=>(a.pend-b.pend)||a.from.localeCompare(b.from));
+      return `<button type="button" class="cd ${f.lvl}${d===t?" today":""}${d<t?" past":""}" data-day="${d}" aria-label="${esc(kd(d))} 예약 ${on.length}건${f.lvl==="red"?", 수량 부족":f.lvl==="amb"?", 대기 신청과 겹침":""}"><span class="dn"><span>${i+1}${f.hand.length?" 🔁":""}</span>${f.lvl?`<span class="fl">${f.lvl==="red"?"부족":"겹침"}</span>`:""}</span>${on.slice(0,3).map(b=>`<span class="bk${b.pend?" pend":""}${b.late?" late":""}${b.mine?" mine":""}">${esc(b.title)}</span>`).join("")}${on.length>3?`<span class="more">+${on.length-3}건</span>`:""}</button>`}).join("")}</div>`;
+  }else{
+    const ids=new Set();bs.forEach(b=>{if(ds.some(d=>shownOn(b,d)))b.items.forEach(x=>ids.add(x.id))});
+    const its=inv.filter(it=>ids.has(it.id)&&it.q!=null);
+    body=its.length?`<div class="gtab"><table><thead><tr><th class="it">장비 (보유)</th>${ds.map((d,i)=>{const w=new Date(Y,M-1,i+1).getDay();return `<th class="${d===t?"td":w===0||w===6?"we":""}">${i+1}</th>`}).join("")}</tr></thead><tbody>${its.map(it=>`<tr><th class="it" title="${esc(label(it))}">${esc(label(it))} (${it.q})</th>${ds.map(d=>{const u=useOn(it.id,d,bs);if(!u.all)return"<td></td>";const c=u.ok>it.q?"red":u.all>it.q?"amb":"on";return `<td class="${c}" data-day="${d}" title="${esc(md(d))} ${esc(label(it))}: ${u.all}/${it.q} · ${esc(whoTxt(u.who))}">${u.all}</td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="hint" style="margin-top:6px">칸의 숫자는 그날 쓰는 수량이에요. 칸을 누르면 그날의 예약을 볼 수 있어요.</p>`:`<div class="empty">이 달에는 예약이 없어요.</div>`;
+  }
+  $("cal").innerHTML=`<div class="calh"><button type="button" class="nv" data-calm="-1" aria-label="이전 달">‹</button><b>${Y}년 ${M}월</b><button type="button" class="nv" data-calm="1" aria-label="다음 달">›</button><button type="button" class="btn ghost sm" data-calm="0">오늘</button><span class="hint">${nRed?`<b style="color:var(--red)">수량 부족 ${nRed}일</b>`:""}${nRed&&nAmb?" · ":""}${nAmb?`<b style="color:var(--amb)">대기 신청 겹침 ${nAmb}일</b>`:""}${!nRed&&!nAmb?"이 달은 겹치는 날이 없어요.":""}</span><span class="seg2" role="group" aria-label="보기"><button type="button" data-calv="cal" aria-pressed="${calV==="cal"}">달력</button><button type="button" data-calv="gear" aria-pressed="${calV==="gear"}">장비별</button></span></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>승인된 대출</span><span><i style="border:1px dashed var(--amb)"></i>승인 대기</span><span><i style="background:var(--red)"></i>반납 지연</span><span><i style="background:var(--redT);border:1px solid var(--red)"></i>수량 부족</span><span><i style="background:var(--ambT);border:1px solid var(--amb)"></i>대기 신청까지 넣으면 부족</span><span>🔁 같은 날 반납→대출 (인계)</span></div>${body}`;
+};
+const dayView=d=>{
+  const f=dayInfo(d,bookings());
+  const sh=f.short.map(x=>`<div class="ln ${x.l}"><b>${esc(label(x.it))}</b> · 보유 ${x.it.q} / 필요 ${x.u.all}${x.l==="amb"?` (승인된 것만 ${x.u.ok})`:""}<br><span class="hint">${esc(whoTxt(x.u.who))}</span></div>`).join("");
+  const hd=f.hand.map(h=>`<div class="ln">🔁 「${esc(h.a.title)}」 반납 → 「${esc(h.b.title)}」 대출 · ${esc(h.com.join(", "))}</div>`).join("");
+  const ls=f.on.map(b=>`<div class="mem"><div><b>${esc(b.title)}</b> · ${esc(b.name)} <span class="pill p-${b.pend?"wait":b.late?"late":"out"}">${b.pend?"승인 대기":b.late?"반납 지연":"승인"}</span><small>${esc(md(b.from))} → ${esc(md(b.to))}${admin&&b.phone?" · "+esc(b.phone):""}</small><small>${esc(b.items.map(i=>i.label+" ×"+i.qty).join(", "))}</small></div><button type="button" class="btn ghost sm" data-paper="${esc(b.rid)}">신청서</button></div>`).join("");
+  act(kd(d),`<div class="dd">${sh?`<h4>수량이 모자라는 장비</h4>${sh}`:`<p class="hint" style="margin:0">이날은 수량이 모자라는 장비가 없어요.</p>`}${hd?`<h4>같은 날 인계</h4>${hd}`:""}<h4>이날의 예약 (${f.on.length})</h4>${ls||`<p class="hint" style="margin:0">예약이 없어요.</p>`}</div>`,"닫기",false,async()=>{});
 };
 
 /* ---------- inventory admin ---------- */
@@ -1268,22 +1366,26 @@ const render=()=>{
   if(view==="shop")shop();
   else if(view==="item")item();
   else if(view==="apply")cartList();
-  else if(view==="list"){stChips();reqs()}
+  else if(view==="list"){calView();stChips();reqs()}
   else if(view==="manage")manage();
   else if(view==="license")licView();
 };
 document.addEventListener("click",ev=>{
+  const cell=ev.target.closest("td[data-day]");if(cell){dayView(cell.dataset.day);return}
   const t=ev.target.closest("button");if(!t)return;const D=t.dataset;
-  if(D.brand){brand=D.brand;shop()}
+  if(D.calm!==undefined){calM=D.calm==="0"?today().slice(0,7):shiftM(calM||today().slice(0,7),+D.calm);calView()}
+  else if(D.calv){calV=D.calv;calView()}
+  else if(D.day){dayView(D.day)}
+  else if(D.brand){brand=D.brand;shop()}
   else if(D.st){st=D.st;stChips();reqs()}
   else if(D.lic!==undefined&&D.uid)setLic(D.uid,D.lic==="1");
   else if(D.phdel)delPhoto(D.phdel);
   else if(D.admdel){const e=D.admdel;act("관리자 해제",`<p style="margin:0">${esc(e)} 계정의 관리자 권한을 해제할까요?</p>`,"해제",true,async()=>{if(live)await db.doc("admins/"+e).delete();else{delete admins[e];licView()}toast("관리자 권한을 해제했어요.")})}
   else if(D.rdel){const x=D.rdel;act("명단에서 빼기",`<p style="margin:0">${esc(x)} ${esc((roster[x]||{}).name||"")} 학생을 명단에서 뺄까요? 다음 접속부터 사이트를 쓸 수 없어요. 신청 기록은 남아요.</p>`,"빼기",true,async()=>{if(live)await db.doc("roster/"+x).delete();else{delete roster[x];licView()}toast("명단에서 뺐어요.")})}
   else if(D.demolic){demoLic=!demoLic;render();toast(demoLic?"미리보기: 라이센스 있음으로 바꿨어요.":"미리보기: 라이센스 없음으로 바꿨어요.")}
-  else if(D.pm){const it=inv.find(i=>i.id===D.pm);const max=it.q==null?99:Math.max(0,avail(it));pick[D.pm]=Math.max(0,Math.min(max,(pick[D.pm]||0)+(+D.d)));item()}
-  else if(D.set){const p=products().find(x=>x.id===prodId);if(licBlock(p))return;const r=addSet(p,pick);if(r.lim)toast("대여 가능 수량까지만 담았어요.");item()}
-  else if(D.add1){const p=products().find(x=>x.id===D.add1);if(!p||licBlock(p))return;const r=addSet(p,cart);saveCart();toast(r.added?`${p.g} 1세트를 장바구니에 담았어요${r.lim?" (가능 수량까지만)":""}.`:"더 담을 수 있는 수량이 없어요.");shop()}
+  else if(D.pm){const it=inv.find(i=>i.id===D.pm);const max=it.q==null?99:it.q;pick[D.pm]=Math.max(0,Math.min(max,(pick[D.pm]||0)+(+D.d)));item()}
+  else if(D.set){const p=products().find(x=>x.id===prodId);if(licBlock(p))return;const r=addSet(p,pick);toast(r.short?SHORT_T:r.lim?"보유 수량까지만 담았어요.":"1세트를 추가했어요.");item()}
+  else if(D.add1){const p=products().find(x=>x.id===D.add1);if(!p||licBlock(p))return;const r=addSet(p,cart);saveCart();toast(r.added?(r.short?`${p.g} 1세트를 담았어요. `+SHORT_T:`${p.g} 1세트를 장바구니에 담았어요${r.lim?" (보유 수량까지만)":""}.`):"보유 수량만큼 이미 담았어요.");shop()}
   else if(D.put){const p=products().find(x=>x.id===prodId);if(p.items.some(i=>pick[i.id])&&licBlock(p))return;let k=0;p.items.forEach(it=>{const v=pick[it.id]||0;if(v){cart[it.id]=v;k+=v}else delete cart[it.id]});saveCart();toast(k?`장바구니에 담았어요 (${k}개).`:"장바구니에서 뺐어요.");item()}
   else if(D.rm){delete cart[D.rm];saveCart();cartList()}
   else if(D.paper)showPaper(D.paper);
@@ -1309,15 +1411,20 @@ const demo=()=>{
   apps=[
     {rid:"p1",uid:"u1",sid:"20231234",grade:"3학년",name:"김민준",phone:"010-1234-5678",use:"졸업작품",title:"새벽의 정류장",from:addDays(-2),to:addDays(2),prof:"이OO 교수",staff:{cam:"박서준 010-2222-3333",light:"최유나 010-4444-5555"},safety:"박서준 010-2222-3333",agreed:true,at:now-3*864e5,items:[byL("Canon C300 (2 set)","Body",1),byL("Canon C300 (2 set)","Cage",1),byL("Zeiss CP2 (2 set)","35mm",1),byL("ACE","",1),byL("ARRI Tungsten","650w",2),byL("C stand","Black",4)]},
     {rid:"p2",uid:"u2",sid:"20245521",grade:"2학년",name:"이서연",phone:"010-9876-5432",use:"실습작품",title:"촬영실습 3주차 과제",from:addDays(-6),to:addDays(-1),prof:"정OO 교수",staff:{sound:"한도윤 010-7777-8888"},safety:"",agreed:true,at:now-7*864e5,items:[byL("Canon 6D (4 set)","Body",1),byL("DR680","Tascam",1),byL("샷건마이크","",2)]},
-    {rid:"p3",uid:"demo",sid:"20251010",grade:"1학년",name:"박지호",phone:"010-5555-6666",use:"개인작품",title:"우리 동네 다큐",from:addDays(1),to:addDays(4),prof:"",staff:{},safety:"",agreed:true,at:now-864e5,items:[byL("Panasonic","LUMIX GH4",1),byL("Panasonic Zoom Lens","12-35mm",1)]}];
+    {rid:"p3",uid:"demo",sid:"20251010",grade:"1학년",name:"박지호",phone:"010-5555-6666",use:"개인작품",title:"우리 동네 다큐",from:addDays(1),to:addDays(4),prof:"",staff:{},safety:"",agreed:true,at:now-864e5,items:[byL("Panasonic","LUMIX GH4",1),byL("Panasonic Zoom Lens","12-35mm",1)]},
+    {rid:"p4",uid:"u2",sid:"20245521",grade:"2학년",name:"이서연",phone:"010-9876-5432",use:"개인작품",title:"겨울 소리",from:addDays(1),useFrom:addDays(1),to:addDays(3),prof:"",staff:{},safety:"",agreed:true,at:now-2*36e5,items:[byL("Canon C300 (2 set)","Body",2)]}];
   decs={
     p1:{...pub(apps[0]),state:"out",profOk:true,memo:"",at:now-2*864e5},
     p2:{...pub(apps[1]),state:"out",profOk:true,memo:"",at:now-6*864e5},
+    p5:{rid:"p5",uid:"u3",name:"최유나",sid:"20221111",grade:"4학년",use:"졸업작품",title:"빛이 머무는 곳 2회차",from:addDays(6),useFrom:addDays(6),to:addDays(9),prof:"이OO 교수",at0:now-2*864e5,items:[byL("Canon C300 (2 set)","Body",1)],state:"out",profOk:true,memo:"",at:now-864e5},
+    p6:{rid:"p6",uid:"u2",name:"이서연",sid:"20245521",grade:"2학년",use:"실습작품",title:"촬영실습 5주차",from:addDays(7),useFrom:addDays(7),to:addDays(8),prof:"정OO 교수",at0:now-864e5,items:[byL("Canon C300 (2 set)","Body",2)],state:"out",profOk:true,memo:"",at:now-864e5},
+    p7:{rid:"p7",uid:"u2",name:"이서연",sid:"20245521",grade:"2학년",use:"개인작품",title:"골목의 오후",from:addDays(2),useFrom:addDays(2),to:addDays(4),prof:"",at0:now-864e5,items:[byL("Canon C300 (2 set)","Cage",1),byL("ARRI Tungsten","650w",1)],state:"out",profOk:true,memo:"",at:now-864e5},
     p0:{rid:"p0",uid:"u3",name:"최유나",sid:"20221111",grade:"4학년",use:"졸업작품",title:"빛이 머무는 곳",from:addDays(-14),to:addDays(-9),prof:"이OO 교수",at0:now-15*864e5,items:[byL("Kino 4ft (4bank)","Head",2)],state:"returned",profOk:true,returned:addDays(-9),damage:"",rmemo:"",at:now-14*864e5}};
 };
 
 {const L=[...new Set(Object.values(PHOTOS).map(f=>f[2]+(f[3]?" · "+f[3]:"")))];if(L.length){$("credits").hidden=false;$("creditList").innerHTML=L.map(t=>`<li>${esc(t)}</li>`).join("")}}
 /* ---------- boot ---------- */
+{let cur=today();setInterval(()=>{if(today()!==cur){cur=today();["from","useFrom","to"].forEach(k=>$(k).min=cur);render()}},60000)}
 demo();route();
 const cfg=window.FIREBASE_CONFIG||{};
 const ready=!!(window.firebase&&cfg.apiKey&&!/^여기에/.test(cfg.apiKey));
@@ -1367,7 +1474,7 @@ async function start(u,owner){
   if(!admin){let ok=false;try{ok=(await db.doc("roster/"+mySid).get()).exists}catch(e){}
     if(!ok){sessionStorage.setItem("gMsg","가입 허용 명단에 없는 학번이에요. 조교에게 문의해 주세요.");fbAuth.signOut();return}}
   db.doc("members/"+me).set({sid:mySid,...(pending||{}),seen:Date.now()},{merge:true}).catch(()=>{});pending=null;
-  live=true;apps=[];decs={};inv=DEFAULT.slice();draft=null;members={};licMap={};admins={};licDraft=null;customPh={};roster={};route();note("");setWho();lockSid();
+  live=true;apps=[];decs={};pubHolds={};inv=DEFAULT.slice();draft=null;members={};licMap={};admins={};licDraft=null;customPh={};roster={};route();note("");setWho();lockSid();
   const got=new Set();
   const timer=setTimeout(()=>{if(got.size<3)note("데이터를 아직 불러오지 못했어요. 네트워크를 확인해 주세요.")},10000);
   const seen=(k,s)=>{if(!s.metadata.fromCache){got.add(k);if(got.size>=3){clearTimeout(timer);note("")}}};
@@ -1386,6 +1493,7 @@ async function start(u,owner){
   }
   if(admin)db.collection("apps").onSnapshot(s=>{apps=s.docs.flatMap(doc=>{const d=doc.data()||{};return (Array.isArray(d.list)?d.list:[]).map(a=>({...a,uid:doc.id}))});seen("a",s);render()},fail);
   else db.doc("apps/"+me).onSnapshot(s=>{const d=s.exists&&s.data()||{};apps=(Array.isArray(d.list)?d.list:[]).map(a=>({...a,uid:me}));seen("a",s);render()},fail);
+  db.collection("holds").onSnapshot(s=>{const m={};s.docs.forEach(doc=>{const d=doc.data();if(d)m[doc.id]={...d,rid:doc.id}});pubHolds=m;render()},()=>{});
   db.collection("decisions").onSnapshot(s=>{const m={};s.docs.forEach(doc=>{const d=doc.data();if(d)m[doc.id]={...d,rid:doc.id}});decs=m;seen("d",s);if(!document.querySelector("dialog[open]"))render();else header()},fail);
 }
 }

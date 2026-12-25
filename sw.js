@@ -1,5 +1,5 @@
 // 앱 설치용. 화면 파일은 항상 새 것을 먼저 받고, 인터넷이 없을 때만 저장본을 씁니다.
-const C="app-v1";
+const C="app-v2";
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("app-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

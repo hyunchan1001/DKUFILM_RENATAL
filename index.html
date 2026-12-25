@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>단국대 기재 대여 시스템</title>
+<title>조교님 요거 수정해도 될까여..</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="조교님 요거">
+<meta name="theme-color" content="#2443e0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -253,6 +258,32 @@ dialog h3.dt{margin:0;font-size:22px}
 @media(max-width:900px){.apply,.detail{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.detail .ph,.detail .ph.pic{aspect-ratio:4/3}}
 @media(max-width:600px){.counts{grid-template-columns:repeat(2,auto)}.row{grid-template-columns:minmax(0,1fr)}.reqs{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu{grid-template-columns:repeat(3,minmax(0,1fr))}.mbtn{font-size:13px}.banner{grid-template-columns:minmax(0,1fr);min-height:0}.bn-art{display:none}.cb h3{font-size:15px}}
 @media print{body{padding:0;background:#fff}body>*:not(dialog){display:none!important}dialog{position:static;width:auto;box-shadow:none}dialog form>*:not(.sheet-wrap){display:none!important}.paper{box-shadow:none;min-width:0}}
+.imptab{display:grid;gap:6px;max-height:52vh;overflow:auto;padding-right:4px}
+.imr{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1.4fr) 64px auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.imr.guess{border-color:var(--amb);background:var(--ambT)}.imr.none{border-color:var(--red);background:var(--redT)}
+.imr .src{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imr select,.imr input[type=number]{min-height:34px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:#fff;min-width:0;width:100%}
+.imr .rem{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap}
+.imr .lk{grid-column:2/-1;font-size:12px;color:var(--red)}
+.impin{display:grid;gap:8px}.impin textarea{width:100%;padding:10px 12px;font:inherit;font-size:13px}
+#impSt{font-size:13px;color:var(--mute);margin:0;min-height:1em}
+@media(max-width:640px){.imr{grid-template-columns:22px minmax(0,1fr) 56px}.imr .src{grid-column:2/-1}.imr select{grid-column:1/3}.imr .rem{grid-column:1/-1}}
+.school{display:inline-block;margin-bottom:8px;padding:2px 12px;border-radius:99px;background:#fff;color:#2443e0;font-weight:700;font-size:14px}
+h1{word-break:keep-all}
+#appGet{margin-top:10px;min-height:40px;padding:0 14px;border:1px solid #fff;border-radius:10px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.who #whoT{color:#fff}
+.school{border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:32px}
+.lk1{border:0;background:none;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.schl{display:grid;gap:8px;margin-bottom:8px}.schl .btn{width:100%;min-height:50px;font-size:17px}
+.addb{display:flex;flex-wrap:wrap;gap:8px}.addp{margin-bottom:16px}
+.schf{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end}.schf label{display:grid;gap:4px;font-size:14px}.schf .inp,.f .row .inp{width:100%}
+.upl{display:grid!important;place-items:center;min-height:120px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;background:var(--ph) center/contain no-repeat;font-weight:700}.upl.has{color:transparent;border-style:solid}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:6px;margin-bottom:6px}
+.blr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) 64px auto;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px}.blr.guess{border-color:var(--amb);background:var(--ambT)}.blr.off{opacity:.5}
+.blr input,.blr select{min-height:38px;width:100%;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink)}
+.ctr{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:8px;align-items:center}.ctr svg{width:34px;color:var(--blue)}.ctb{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.mem small{overflow-wrap:anywhere}
+@media(max-width:640px){.blr{grid-template-columns:minmax(0,1fr) 64px auto}.blr [data-bl=g]{grid-column:1/-1;order:-2}.blr [data-bl=n]{grid-column:1/-1;order:-1}.ctr{grid-template-columns:30px minmax(0,1fr) auto}.ctr .ctb{grid-column:1/-1}#v-schools .mem{grid-template-columns:minmax(0,1fr)}#v-schools .ctb{justify-content:flex-start}}
 </style>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -279,8 +310,10 @@ dialog h3.dt{margin:0;font-size:22px}
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1>단국대 기재 대여 시스템</h1>
+      <button type="button" class="school" id="schBtn" aria-label="학교 바꾸기">단국대 ▾</button>
+      <h1>조교님 요거 수정해도 될까여..</h1>
       <p class="sub">장비를 둘러보고 장바구니에 담으면, 우리 학교 양식의 기자재 사용신청서가 자동으로 채워집니다.</p>
+      <button type="button" id="appGet" hidden>📲 앱으로 설치</button>
     </div>
     <div class="counts" aria-live="polite">
       <div><b id="kItems">0</b><span>보유 장비</span></div>
@@ -297,12 +330,14 @@ dialog h3.dt{margin:0;font-size:22px}
     <a href="#list" data-v="list">신청·대출 목록</a>
     <a href="#license" data-v="license">라이센스</a>
     <a href="#manage" data-v="manage" id="manageTab" hidden>기재 관리</a>
+    <a href="#schools" data-v="schools" id="schoolsTab" hidden>학교 관리</a>
   </nav>
 </div></header>
 
 <div class="gate" id="gate" hidden><div class="panel">
-  <h2>단국대 기재 대여 시스템</h2>
-  <div class="seg"><button type="button" data-gm="in" class="on">로그인</button><button type="button" data-gm="up">처음이에요 (가입)</button></div>
+  <h2>조교님 요거 수정해도 될까여..</h2><p class="hint"><span id="gSch">단국대 기재 대여</span> <button type="button" class="lk1" id="gSwap">학교 바꾸기</button></p>
+  <div id="gPick" hidden><p style="margin:0 0 10px"><b>우리 학교를 골라 주세요.</b></p><div id="gList"></div></div>
+  <div class="seg" id="gSeg"><button type="button" data-gm="in" class="on">로그인</button><button type="button" data-gm="up">처음이에요 (가입)</button></div>
   <form class="f" id="fGate" novalidate>
     <label>학번<input id="gSid" inputmode="numeric" maxlength="12" autocomplete="username"></label>
     <div class="row" id="gUp" hidden>
@@ -334,7 +369,7 @@ dialog h3.dt{margin:0;font-size:22px}
   <div class="apply">
     <div>
       <div class="panel">
-        <h2>장바구니</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">장바구니</h2><button type="button" class="btn ghost sm" id="impOpen">📄 신청서 양식으로 한 번에 담기</button></div>
         <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:6px">
           <label>대출일 (장비 받는 날)<input id="from" type="date"></label>
           <label>사용 시작<input id="useFrom" type="date"></label>
@@ -412,37 +447,42 @@ dialog h3.dt{margin:0;font-size:22px}
     </div>
     <div class="panel">
       <h2>라이센스 장비 지정</h2>
-      <p class="hint" style="margin-top:0">체크한 장비는 라이센스 보유자만 담고 신청할 수 있어요. 기본값은 ‘학년별 기재대여리스트(26.03.11)’의 밑줄 항목이에요.</p>
+      <p class="hint" style="margin-top:0">체크한 장비는 라이센스 보유자만 담고 신청할 수 있어요. <span data-dku>기본값은 ‘학년별 기재대여리스트(26.03.11)’의 밑줄 항목이에요.</span></p>
       <div class="gearck" id="licGear"></div>
-      <div class="tools" style="margin:0"><button class="btn ghost" id="licGearReset">리스트(26.03.11) 기준으로 되돌리기</button><button class="btn" id="licGearSave">라이센스 장비 저장</button></div>
+      <div class="tools" style="margin:0"><button class="btn ghost" id="licGearReset" data-dku>리스트(26.03.11) 기준으로 되돌리기</button><button class="btn" id="licGearSave">라이센스 장비 저장</button></div>
     </div>
   </div>
 </div></section>
 
 <section class="band view" id="v-manage"><div class="wrap">
+  <div class="panel addp">
+    <h2>장비 추가</h2>
+    <div class="addb"><button class="btn big" id="mAdd">+ 장비 추가</button><button class="btn ghost" id="mBulk">📋 목록 붙여 넣기</button><button class="btn ghost" id="mCats">🗂 분류 편집</button><button class="btn ghost" id="mCopy" hidden>단국대 목록 가져오기</button></div>
+    <p class="hint" style="margin:10px 0 0">여기서 추가하면 바로 저장돼요. 아래 표에서 고친 이름과 수량은 ‘현재 목록 저장’을 눌러야 저장돼요.</p>
+  </div>
   <div class="tools">
     <select class="inp" id="mCat" aria-label="분류 선택"></select>
     <span class="hint" id="mDirty"></span>
-    <button class="btn ghost" id="mReset">기재 리스트(2025.02.13)로 초기화</button>
+    <button class="btn ghost" id="mReset" data-dku>기재 리스트(2025.02.13)로 초기화</button>
     <button class="btn ghost" id="mUndo" disabled title="Ctrl+Z (⌘Z)">↶ 방금 작업 취소</button>
     <button class="btn" id="mSave">현재 목록 저장</button>
   </div>
   <div class="panel scroll" style="padding:8px">
-    <table class="mt"><thead><tr><th>분류</th><th>구분 (장비 이름)</th><th>세부 품목</th><th>수량</th><th></th></tr></thead><tbody id="mRows"></tbody></table>
-  </div>
-  <div class="panel">
-    <h2>품목 추가</h2>
-    <form class="row" id="fAdd" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">
-      <label>분류<select id="nC"></select></label>
-      <label>구분 (장비 이름)<input id="nG" maxlength="40" placeholder="예: Sony FX3"></label>
-      <label>세부 품목<input id="nN" maxlength="30" placeholder="예: Body (없으면 비움)"></label>
-      <label>수량<input id="nQ" type="number" min="0" max="999" value="1"></label>
-      <button class="btn">추가</button>
-    </form>
+    <table class="mt"><thead><tr><th>분류</th><th>구분 (장비 이름)</th><th>세부 품목</th><th>수량</th><th></th></tr></thead><tbody id="mRows"></tbody></table><p class="empty" id="mEmpty" hidden>아직 장비가 없어요. 위에서 하나씩 추가하거나, 엑셀 목록을 붙여 넣어 보세요.</p>
   </div>
 </div></section>
+
+<section class="band view" id="v-schools"><div class="wrap">
+  <div class="panel">
+    <h2>학교 추가</h2>
+    <p class="hint" style="margin-top:0">학교마다 기재, 조교, 학생 명단, 신청이 따로 저장돼요. 이 화면은 앱 주인만 볼 수 있어요.</p>
+    <form class="row schf" id="fSchool"><label>학교 이름<input id="scN" class="inp" maxlength="30" placeholder="예: OO대학교 영화과"></label><label>기재 목록<select id="scS" class="inp"><option value="empty">빈 목록으로 시작</option><option value="copy">단국대 목록 복사</option><option value="sample">연습용 예시 장비</option></select></label><label>조교 학번 (나중에 지정 가능)<input id="scSid" class="inp" inputmode="numeric" maxlength="12"></label><button class="btn">학교 만들기</button></form>
+    <button type="button" class="btn ghost" id="scDemo" style="margin-top:10px">예시대학교 만들어 보기</button>
+  </div>
+  <div class="panel"><h2>학교 목록</h2><div id="scL"></div></div>
+</div></section>
 </main>
-<footer class="band foot"><div class="wrap"><b>단국대 기재 대여 시스템</b><span>기재 리스트 2025.02.13 기준 · 대여 문의는 기자재실 조교에게</span><span class="made">© 2026 · made by 김엉담 1세</span><details id="credits" hidden><summary>사진 출처</summary><ul id="creditList"></ul></details></div></footer>
+<footer class="band foot"><div class="wrap"><b>조교님 요거 수정해도 될까여.. · <span id="footSch">단국대</span></b><span id="footList"></span><span class="made">© 2026 · made by 김엉담 1세</span><details id="credits" hidden><summary>사진 출처</summary><ul id="creditList"></ul></details></div></footer>
 
 <div class="cart" id="cart"><div class="wrap">
   <span id="cartTxt"></span>
@@ -458,6 +498,35 @@ dialog h3.dt{margin:0;font-size:22px}
 <dialog id="dPaper" class="wide"><form method="dialog" class="f">
   <div class="acts" style="justify-content:space-between;align-items:center"><span class="hint" id="paperHint"></span><button class="btn ghost sm">닫기</button></div>
   <div class="sheet-wrap" id="paperBody"></div>
+</form></dialog>
+<dialog id="dBulk" class="wide"><form method="dialog" class="f">
+  <h2 style="margin:0">📋 목록 붙여 넣기</h2>
+  <p class="hint">엑셀이나 한글 표에서 줄을 복사해 그대로 붙여 넣으세요. ‘장비 이름 수량’을 한 줄에 하나씩 적어도 돼요. 저장하기 전에 표로 확인할 수 있어요.</p>
+  <textarea class="inp" id="blT" rows="7" style="width:100%;padding:10px 12px;font:inherit;font-size:14px" placeholder="[카메라]&#10;Sony FX3 2대&#10;&#10;[조명]&#10;Aputure 300D x2&#10;C스탠드 6개"></textarea>
+  <button type="button" class="btn ghost" id="blRead">표로 바꾸기</button>
+  <div id="blRes"></div><p class="err" id="blErr"></p>
+  <div class="acts"><button class="btn ghost">닫기</button><button type="button" class="btn" id="blGo" hidden>추가</button></div>
+</form></dialog>
+<dialog id="dCat" class="wide"><form method="dialog" class="f">
+  <h2 style="margin:0">🗂 분류 편집</h2>
+  <p class="hint">이름을 바꿔도 장비와 지난 신청은 그대로예요. 분류의 순서가 메뉴 순서가 돼요.</p>
+  <div id="ctL" class="imptab"></div>
+  <div class="row schf"><label>새 분류<input class="inp" id="ctN" maxlength="20" placeholder="예: 드론"></label><label>그림<select class="inp" id="ctI"></select></label><label>신청서에서 적힐 칸<select class="inp" id="ctF"></select></label><button type="button" class="btn ghost" id="ctAdd">+ 분류 추가</button></div>
+  <p class="err" id="ctErr"></p>
+  <div class="acts"><button class="btn ghost">취소</button><button type="button" class="btn" id="ctGo">저장</button></div>
+</form></dialog>
+<dialog id="dApp"><form method="dialog" class="f"><h2 style="margin:0">📲 아이폰에 설치하기</h2><p style="margin:0">Safari 아래쪽의 <b>공유 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 선택하세요. 공유 버튼이 안 보이면 Safari로 이 주소를 열어 주세요.</p><div class="acts"><button class="btn">알겠어요</button></div></form></dialog>
+<dialog id="dImp" class="wide"><form method="dialog" class="f">
+  <h2 style="margin:0">📄 신청서 양식으로 한 번에 담기</h2>
+  <p class="hint">학교 신청서에 적은 장비 목록을 그대로 붙여 넣거나, 신청서 사진·캡처를 올리면 사이트 장비로 바꿔서 장바구니에 담아 줘요. 담기 전에 한 번 확인할 수 있어요.</p>
+  <div class="impin">
+    <label class="btn ghost sm" style="justify-self:start;cursor:pointer">🖼 이미지 올리기<input type="file" accept="image/*" id="impFile" hidden></label>
+    <p id="impSt"></p>
+    <textarea class="inp" id="impTxt" rows="7" placeholder="예) Canon 6D*1/Canon C300풀셋*1/카메라배터리*2/셔틀러세트*1/노가암(대/중)*2/C&amp;A*6 …&#10;(학번·이름·작품명·날짜 줄도 같이 넣으면 신청서 칸까지 채워요)"></textarea>
+    <button type="button" class="btn ghost" id="impRead">읽기 / 다시 읽기</button>
+  </div>
+  <div id="impRes" style="margin-top:10px"></div>
+  <div class="acts"><button class="btn ghost">닫기</button><button type="button" class="btn" id="impGo" hidden>장바구니에 담기</button></div>
 </form></dialog>
 <div id="toast" role="status"></div>
 
@@ -866,6 +935,28 @@ const mdT=ms=>{if(!ms)return"";const d=new Date(ms);return (d.getMonth()+1)+"/"+
 const days=(a,b)=>{if(!a||!b)return 0;return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5)+1};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- schools: 단국대 keeps the original top-level data; every other school lives under schools/{id}/ ---------- */
+const okSch=s=>/^[a-z0-9]{2,20}$/.test(s||"");
+const schQ=new URLSearchParams(location.search).get("s"),schSaved=store.get("eqSchool",null);
+const picked=okSch(schQ)||okSch(schSaved),school=okSch(schQ)?schQ:okSch(schSaved)?schSaved:"dku",isDku=school==="dku";
+if(okSch(schQ))store.set("eqSchool",school);
+let schools={...store.get("eqSchools",{}),dku:{name:"단국대"}},owner1=false,raw=null;
+const CK="eqCart"+(isDku?"":":"+school),MK="eqMe"+(isDku?"":":"+school);
+const inSch=(s,p)=>s==="dku"?p:"schools/"+s+"/"+p;
+const schName=()=>(schools[school]||{}).name||"학교";
+const goSchool=s=>{store.set("eqSchool",s);location.href=location.pathname+"?s="+s};
+const schoolLink=s=>location.origin+location.pathname+"?s="+s;
+const paintSchool=()=>{const n=schName();$("schBtn").textContent=n+" ▾";$("gSch").textContent=n+" 기재 대여";$("footSch").textContent=n;$("footList").textContent=isDku?"기재 리스트 2025.02.13 기준 · 대여 문의는 기자재실 조교에게":"대여 문의는 학교 기자재 담당 조교에게";document.querySelectorAll("[data-dku]").forEach(e=>e.hidden=!isDku);document.querySelectorAll("[data-notdku]").forEach(e=>e.hidden=isDku)};
+/* returns false when the list could not be read (offline, or the new rules are not published yet) */
+const loadSchools=async()=>{
+  if(!raw){schools={dku:{name:"단국대"},demo:{name:"예시대학교"},...store.get("eqDemoSch",{})};paintSchool();return true}
+  try{const s=await raw.collection("schools").get(),m={dku:{name:"단국대"}};s.docs.forEach(d=>{const x=d.data();if(okSch(d.id)&&d.id!=="dku"&&x&&x.name)m[d.id]={name:String(x.name).slice(0,30),hidden:!!x.hidden}});schools=m;store.set("eqSchools",m);paintSchool();return true}catch(e){return false}
+};
+const schList=()=>Object.entries(schools).filter(([k,v])=>!v.hidden||k===school).sort((a,b)=>a[0]==="dku"?-1:b[0]==="dku"?1:a[1].name.localeCompare(b[1].name,"ko"));
+const schBtns=()=>`<div class="schl">${schList().map(([k,v])=>`<button type="button" class="btn ghost" data-sch="${esc(k)}">${esc(v.name)}${picked&&k===school?" ✓":""}</button>`).join("")}</div><p class="hint">학교가 안 보이면 앱 관리자에게 추가를 요청해 주세요.</p>`;
+const schoolPick=async()=>{act("학교 고르기",(live&&!owner1?`<p class="hint">다른 학교를 고르면 로그아웃돼요. 학교마다 따로 가입해요.</p>`:"")+`<div id="schBox">${schBtns()}</div>`,"닫기",false,async()=>{});await loadSchools();if($("schBox"))$("schBox").innerHTML=schBtns()};
+const chooseSchool=async s=>{if(s===school&&picked){$("dAct").close();return}if(live&&!owner1){leaving=true;try{await fbAuth.signOut()}catch(e){}}goSchool(s)};
+let leaving=false;
 
 /* the school form's sections, in its order */
 const FORM=[
@@ -876,10 +967,9 @@ const FORM=[
   {k:"sound",l:"음향 장비",staff:"음향 스태프(연락처)",staffL:"음향(사운드) 스태프 (연락처)",cats:["Tascam","Mic","Sound Accessory"],lines:2},
   {k:"etc",l:"기타 장비",staff:"기타 스태프(연락처)",cats:["ETC","소모품"],lines:2},
   {k:"safety",l:"안전 장비",staff:"안전 교육 이수자 (연락처)",cats:[],lines:1}];
-const formOf=c=>(FORM.find(f=>f.cats.includes(c))||FORM[5]).k;
 const CATS=FORM.flatMap(f=>f.cats);
 /* shop menu */
-const SHOP=[
+let SHOP=[
   {k:"set",l:"SET",ko:"세트 구성 장비",cats:null},
   {k:"camera",l:"CAMERA",ko:"카메라",cats:["Camera"]},
   {k:"lens",l:"LENS",ko:"렌즈",cats:["Lens"]},
@@ -891,7 +981,20 @@ const SHOP=[
   {k:"audio",l:"AUDIO",ko:"녹음기 · 마이크 · 음향 액세서리",cats:["Tascam","Mic","Sound Accessory"]},
   {k:"acc",l:"ACC",ko:"라인 · 배터리 · 현장 소품 · 소모품",cats:["Line","ETC","소모품"]}];
 const ICON={Camera:"cam",Lens:"lens",Filter:"filter",Tripod:"tripod",Monitor:"monitor",Stand:"stand",Light:"light",Grip:"grip",Line:"cable",SCRIM:"flag","4X4 Frame":"flag",Cloth:"flag",Tascam:"rec",Mic:"mic","Sound Accessory":"mic",ETC:"box","소모품":"cable"};
-const ic=c=>`<svg viewBox="0 0 120 90" aria-hidden="true"><use href="#s-${ICON[c]||"box"}"/></svg>`;
+const ic=c=>`<svg viewBox="0 0 120 90" aria-hidden="true"><use href="#s-${(menuOf(c)||{}).i||ICON[c]||"box"}"/></svg>`;
+/* ---------- categories (per school): a menu has a label, one or more fixed category keys, a form section and an icon ----------
+   Items keep the key, so renaming a category never touches the items, photos or past requests. */
+const SHOP_BASE=SHOP;
+let menusSaved=null;
+const cleanMenus=l=>Array.isArray(l)?l.filter(m=>m&&m.k&&m.l&&Array.isArray(m.cats)&&m.cats.length).map(m=>({k:String(m.k),l:String(m.l),ko:String(m.ko||""),cats:m.cats.map(String),...(m.f?{f:String(m.f)}:{}),...(m.i?{i:String(m.i)}:{})})):[];
+const setMenus=l=>{const m=cleanMenus(l);menusSaved=m.length?m:null;SHOP=menusSaved?[SHOP_BASE[0],...menusSaved]:SHOP_BASE;fillCats()};
+const menuOf=c=>SHOP.find(s=>s.cats&&s.cats.includes(c));
+const allCats=()=>SHOP.flatMap(s=>s.cats||[]);
+const catL=c=>{const m=menusSaved&&menuOf(c);return m&&m.cats.length===1?m.l:c};
+const formOf=c=>{const m=menuOf(c);return m&&m.f&&FORM.some(f=>f.k===m.f)?m.f:(FORM.find(f=>f.cats.includes(c))||FORM[5]).k};
+const catOpts=sel=>allCats().map(c=>`<option value="${esc(c)}" ${c===sel?"selected":""}>${esc(catL(c))}</option>`).join("");
+const fillCats=()=>{const e=$("mCat");if(!e)return;e.innerHTML=`<option value="all">전체 분류</option>`+catOpts(mCat);if(!allCats().includes(mCat))mCat="all";e.value=mCat};
+const ICONS=[["cam","카메라"],["lens","렌즈"],["filter","필터"],["tripod","삼각대"],["grip","그립"],["monitor","모니터"],["light","조명"],["stand","스탠드"],["flag","천·스크림"],["mic","마이크"],["rec","녹음기"],["cable","케이블"],["box","상자"]];
 /* product photos: key "category|group" -> [file, fit, credit, licence, source url] */
 const PHOTOS=/*PHOTOS*/{"Camera|Canon C300 (2 set)": ["d83caf2101.jpg", "cover", "Waltonbeneric / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:CanonC300_Jan2013.jpg"], "Camera|Canon 6D (4 set)": ["fb24c71db0.jpg", "cover", "Dave Dugdale from Superior, USA / Wikimedia Commons", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Canon_EOS_6D_body.jpg"], "Camera|Panasonic": ["fd9354aa7f.jpg", "cover", "Morio / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Panasonic_Lumix_DMC-GH4_front-right_2017_CP%2B.jpg"], "Camera|Sony": ["5dc9b89dd1.jpg", "cover", "Jakob Montrasio from Saarbrücken, Germany / Wikimedia Commons", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Sony_PMW-EX1_XDCAM_EX_Compact_Camcorder_CineAlta_with_Redrock_M2_35mm_lens_adapter.jpg"], "Lens|Voigtlander micro lens": ["13a4dcb2e4.jpg", "cover", "takuma kimura / Wikimedia Commons", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Olympus_E-M5,_Nokton_25mm.jpg"], "Lens|Canon Zoom Lens": ["840adfd082.jpg", "cover", "decltype / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Canon_EF_24-70mm_II.jpg"], "Lens|Canon Prime Lens": ["9f3886e40a.jpg", "cover", "Lucasbosch / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Canon_EF_100mm_f2.8L_Macro_IS_USM_front_angled.jpg"], "Filter|IRND Filter 4X5.65": ["380ba76c4a.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/4x5-65-nd"], "Filter|IRND Filter 4X4": ["3e7b495cc2.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/4x5-65-nd"], "Filter|77mm ND": ["350b433f63.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/82mm-cpl"], "Filter|82mm ND": ["7800db3557.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/82mm-cpl"], "Filter|Black Pro-mist Filter 4X5.65": ["4f45b9efa8.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/4x5.65-soft-fx"], "Filter|PL Filter": ["3e413d5a1c.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/4x5-65-pl"], "Filter|Clear Filter": ["7a0af9ef0a.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/4x5-65-clear"], "Filter|Polarizer": ["cfd96ecb84.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/acc/4x5-65-cpl"], "Tripod|셔틀러 트라이포드 set": ["3e966556e5.jpg", "cover", "Runner1616 / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Sachtler_tripod.jpg"], "Tripod|Manfrotto": ["83afe9686e.jpg", "cover", "deavmi / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Camera_tripod.jpg"], "Monitor|17인치 모니터": ["13354b6de0.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/monitor/tvlogic-171a"], "Monitor|7인치 모니터": ["c6846bbf26.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/monitor/smallhd-indie7"], "Monitor|5.6인치 모니터": ["6a8af3806a.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/monitor/pyro5"], "Stand|C stand": ["7028297a76.jpg", "cover", "Joseph T Wilkinson / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:C-Stand.jpg"], "Stand|Arm": ["8c3871e114.jpg", "cover", "Msegrip / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:40%22_Double_Riser_Spring_Loaded_Folding_C-Stand_w-Grip_Head_and_Arm.jpg"], "Light|Panel LED": ["7533e563f9.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/lighting/nova-300c"], "Light|Nanlite Pavo Tube 30c": ["2edb101e32.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=2677"], "Grip|포타집&리백 삼각대": ["6198b9fb20.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/tripod-grib/x-jib"], "Grip|이지리그": ["d3ec62a4e4.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/tripod-grib/easyrig-vario5-g2"], "Grip|Glidecam": ["e9e5140afc.jpg", "cover", "Stilfehler / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Camera_stabilizer_1.jpg"], "Grip|IWT Dolly": ["703f2775ef.jpg", "cover", "Onyxls1 / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:CineSkates_Camera_Dolly.jpg"], "Grip|Matthews Track Dolly set": ["3ae55eb49c.jpg", "cover", "Eliot Lash / Wikimedia Commons", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Fisher_dolly_on_track_wide.JPG"], "Grip|악어그립 대": ["1984638ed4.jpg", "cover", "R. Henrik Nilsson / Wikimedia Commons", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:1980s_heavy_duty_metal_spring_clamp_nr_480_6_inch_by_Swedish_company_EIA_Edsbyns_Industrier_AB_currently_SNA_Europe.jpg"], "Grip|악어그립 중": ["d2f5df19e7.jpg", "cover", "R. Henrik Nilsson / Wikimedia Commons", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:1980s_heavy_duty_metal_spring_clamp_nr_480_6_inch_by_Swedish_company_EIA_Edsbyns_Industrier_AB_currently_SNA_Europe.jpg"], "Tascam|P2": ["d26869bde5.jpg", "cover", "Heyyouoverthere / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:TascamHD-P2.jpg"], "Mic|핀마이크": ["3b44859a17.jpg", "cover", "Zvsmedia / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:AKG_CE10_Lavalier_Microphone.jpg"], "Mic|샷건마이크": ["810c7921b3.jpg", "cover", "No machine-readable author provided. PJ assumed (based on co / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shotgun_microphone.jpg"], "Mic|카메라 부착형 샷건 마이크": ["64ab5fc105.jpg", "cover", "Social Justice Australia / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Rode_VideoMic_Pro.jpg"], "Sound Accessory|헤드셋 (유선)": ["6b818929a4.jpg", "cover", "Quercus acuta / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SONY_MDR-CD900ST.jpg"], "Sound Accessory|헤드셋 (무선)": ["2ac23afd40.jpg", "cover", "Richardkiwi / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sennheiser_RS_175_wireless_headphone_%2B_station_2,44_ghz.jpg"], "Sound Accessory|개털": ["feecddc55a.jpg", "cover", "Nicolai Equipment / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nicolai_Equipment_Windshield_for_Shotgun_Microphone.jpg"], "Sound Accessory|마이크 라인 (XLR)": ["cd02472d65.jpg", "cover", "Wikimedia Commons / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:XLR_cable_connectors.jpg"], "Sound Accessory|쇼크마운트": ["fe32920fb9.jpg", "cover", "Lucasbosch / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:AKG_C214_condenser_microphone_with_H85_shock_mount.jpg"], "SCRIM|쿠키 (소)": ["2e036ed439.jpg", "cover", "Henry Nelson / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Celo-cucoloris.jpg"], "Cloth|12자 Green": ["c8cdb1997c.jpg", "cover", "patrickroque01 / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Green_screen_chroma_set-up_studio_(pup_theater,_pup_ndc_compound,_anonas,_santa_mesa,_manila)(2015-0715).JPG"], "Cloth|8자 블루": ["6116ae8dd2.jpg", "cover", "BabelStone / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_screens_for_filming_at_Bourne_Wood.jpg"], "Line|릴선": ["da8c1d1de3.jpg", "cover", "Fumikas Sagisavas / Wikimedia Commons", "CC0", "https://commons.wikimedia.org/wiki/File:Cable_reel_extension_cord.jpg"], "Line|연결선 (지선)": ["b3fa1d0b83.jpg", "cover", "Punker1999 / Wikimedia Commons", "CC0", "https://commons.wikimedia.org/wiki/File:Yellow_extension_cord.jpg"], "ETC|노출계": ["a86f7d6ef0.jpg", "cover", "Wolfgang Lonien from Moerfelden-Walldorf, Germany / Wikimedia Commons", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sekonic_L-308S_Flashmate_digital_light_meter.jpg"], "ETC|반사판": ["0edb27eea8.jpg", "cover", "Dmitry Makeev / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Reflector_for_photo.jpg"], "ETC|사다리": ["d06518dfcb.jpg", "cover", "Amin / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ladder_aluminum.jpg"], "ETC|IDX (V마운트 배터리)": ["0882238e5b.jpg", "cover", "TaurusEmerald / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SWIT_CIMO-98S_Slim_V-mount_Battery_Pack.jpg"], "ETC|슬레이트": ["34cf0af08d.jpg", "cover", "Mattbr / Wikimedia Commons", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Clapperboard,_O2_film,_September_2008.jpg"], "ETC|쐐기": ["79c6b28a88.jpg", "cover", "Strait at English Wikipedia / Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:Wooden_wedge_door_stop.jpg"], "ETC|카메라 소프트박스": ["31c79e6983.jpg", "cover", "Dmitry Makeev / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:The_cloth_Soft_box.jpg"], "ETC|애플 박스": ["c499e73626.jpg", "cover", "Henry Nelson, Wichita Kansas, USA / Wikimedia Commons", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Apple-box2.jpg"], "소모품|HDMI": ["c0206db84d.jpg", "cover", "Kannan shanmugam,shanmugam studio, Kollam / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:HDMI_Cable_1.JPG"], "소모품|SD": ["2d10a7ffad.jpg", "cover", "IFergo05 / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Verbatim_SD_Card_16GB.jpg"], "소모품|CF": ["cd11dc5021.jpg", "cover", "Dmitry Makeev / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:CompactFlash_Kingston_1_GB.jpg"], "Grip|DJI Phantom 4": ["1818e2279f.jpg", "cover", "Suyash Dwivedi / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:DJI_Phantom_4K_drone_in_action.jpg"], "Camera|Nikon ZR (2 set)": ["bc8cbd9895.jpg", "cover", "昼落ち / Wikimedia Commons", "CC0", "https://commons.wikimedia.org/wiki/File:Nikon_ZR_27_nov_2025c.jpg"], "Lens|Panasonic Zoom Lens": ["315636109c.jpg", "cover", "Hiroshi UZU / Wikimedia Commons", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Lumix_G_Vario_HD_14-140mm_F4.0-5.8_ASPH_Mega_OIS,_-16_november_2013_a.jpg"], "Light|Filmgear HMI 1.2Kw": ["1f3d7f45ba.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=997"], "Mic|SONY 와이어리스": ["26d6238e5b.jpg", "cover", "Stephan Ridgway from Sydney, Australia / Wikimedia Commons", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Bodypack.jpg"], "Sound Accessory|붐폴": ["b90ad82327.jpg", "cover", "Galak76 / Wikimedia Commons", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Mic_boom_with_light_foam_windshield.jpg"], "ETC|무전기": ["058b8d7cdb.jpg", "cover", "FederalElection / Wikimedia Commons", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Retevis_RT87_handheld_radios.jpg"], "소모품|SDI": ["89d25088f9.jpg", "cover", "Jonas Bergsten / Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:BNC_connector_20050720_001.jpg"], "Light|Filmgear 2.5Kw": ["fd7f3ac800.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=1037"], "Light|ARRI Tungsten": ["2d60159c1a.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=895"], "Light|Mole Richardson": ["97e885a052.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=998"], "Light|잼볼": ["2984c86f4f.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=847"], "Light|Dedo 650w": ["c5cd2ab2a9.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=1001"], "Light|Dedo 150w": ["cc3d99b989.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=1000"], "Light|Dedo": ["716abde280.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=1001"], "Light|Kino Tegra 4ft (4bank)": ["8fba239924.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=898"], "Light|Kino 4ft (4bank)": ["9e0af1790a.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=898"], "Light|Kino 2ft (4bank)": ["658b2018ba.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=897"], "Light|Kino Flo": ["79020202f0.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=898"], "Stand|Combo": ["d40ccd40f5.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=839"], "Stand|A stand": ["fd30c4e5a4.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=837"], "SCRIM|고보": ["84f578370a.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=2484"], "SCRIM|실크": ["5ec2e1b503.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=2934"], "SCRIM|디퓨전": ["42d88f78f1.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=2487"], "ETC|샌드백 (사대)": ["ce7046b42e.jpg", "cover", "SLR렌트 (사용 허락)", "", "https://www.slrrent.com/kr/camera/view.php?idx=2480"], "Light|Aputure 1200X set": ["727cf881b6.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/lighting/1200x"], "Light|Aputure 600C set": ["be28a178a9.jpg", "cover", "7RENTAL (사용 허락)", "", "https://www.7rental.kr/lighting/600c"]};
 for(const [k,src] of [["SCRIM|SCRIM (스크림)","SCRIM|고보"],["Cloth|Cloth (천·크로마키)","Cloth|12자 Green"],["Stand|Arm & Head","Stand|Arm"]])if(!PHOTOS[k]&&PHOTOS[src])PHOTOS[k]=PHOTOS[src];
@@ -929,11 +1032,12 @@ const DEFAULT=parseInv($("inv").textContent);
 const label=it=>it.n?it.g+" · "+it.n:it.g;
 /* license gear: product keys "category|group" (underlined items of 학년별 기재대여리스트 26.03.11) */
 const DEFAULT_LIC=["Camera|Canon C300 (2 set)","Camera|Nikon ZR (2 set)","Lens|Zeiss CP2 (2 set)","Lens|Nikon Zoom Lens","Filter|Black Pro-mist Filter 4X5.65","Filter|PL Filter","Filter|IRND Filter 4X5.65","Tripod|셔틀러 트라이포드 set","Tripod|카토니 트라이포드 set","Grip|크로지엘 매그넘 무선팔포 (2 set)","Grip|포타집&리백 삼각대","Grip|Ronin MX","Grip|HOLLYLAND 무선송수신기 (2 set)","Grip|DJI Phantom 4","Grip|뉴클리어스 M II","Monitor|7인치 모니터","Light|Kino Tegra 4ft (4bank)","Light|Filmgear HMI 1.2Kw","Light|Filmgear 2.5Kw","Light|잼볼","Light|Aputure 1200X set","Light|Aputure 600C set","Tascam|DR680","Tascam|P2","Mic|SONY 와이어리스","Sound Accessory|사운드 박스","Sound Accessory|붐폴"];
-let licKeys=new Set(DEFAULT_LIC),licMap={},members={},demoLic=false,customPh={},admins={},roster={},fbAuth=null,mySid="",pending=null,licDraft=null,licQ="";
+const baseInv=()=>isDku?DEFAULT.slice():[],baseLic=()=>isDku?DEFAULT_LIC:[];
+let licKeys=new Set(baseLic()),licMap={},members={},demoLic=false,customPh={},admins={},roster={},fbAuth=null,mySid="",pending=null,licDraft=null,licQ="";
 
 let db=null,me=null,admin=false,live=false;
-let inv=DEFAULT.slice(),apps=[],decs={},pubHolds={},calM="",calV="cal",clashKey="";
-let cart=store.get("eqCart",{});
+let inv=baseInv(),apps=[],decs={},pubHolds={},calM="",calV="cal",clashKey="";
+let cart=store.get(CK,{});
 let shopK="camera",brand="all",sort="base",q="",st="all",q2="",draft=null,mCat="all",prodId=null,pick={},view="shop";
 
 /* ---------- derived ---------- */
@@ -974,15 +1078,15 @@ const periodShort=(req,skip)=>{
 const handIn=(from,id)=>bookings().filter(b=>!b.late&&b.from<b.to&&b.to===from&&b.items.some(x=>x.id===id)).map(b=>"「"+b.title+"」");
 const status=r=>{const d=r.d;if(!d)return"wait";if(d.state==="rejected")return"rej";if(d.state==="returned")return"done";const t=today();return d.to<t?"late":d.from>t?"soon":"out"};
 /* merged products: several groups shown as one product, each group keeps its own rows */
-const groupOf=it=>it.c==="SCRIM"?"SCRIM (스크림)":it.c==="Cloth"?"Cloth (천·크로마키)":it.c==="Stand"&&(it.g==="Arm"||it.g==="Head")?"Arm & Head":it.g;
+const groupOf=it=>!isDku?it.g:it.c==="SCRIM"?"SCRIM (스크림)":it.c==="Cloth"?"Cloth (천·크로마키)":it.c==="Stand"&&(it.g==="Arm"||it.g==="Head")?"Arm & Head":it.g;
 const pkOf=it=>it.c+"|"+groupOf(it);
 const products=()=>{const m=new Map();inv.forEach(it=>{const g=groupOf(it),k=it.c+"|"+g;if(!m.has(k))m.set(k,{id:it.id,c:it.c,g,items:[],merged:g!==it.g});m.get(k).items.push(it)});return [...m.values()]};
-const isSet=p=>/\bset\b/i.test(p.g);
+const isSet=p=>/\bset\b/i.test(p.g)||p.items.some(i=>i.s);
 const isLic=p=>licKeys.has(p.c+"|"+p.g);
 const itemLic=it=>licKeys.has(pkOf(it));
 const hasLic=()=>live?(admin||!!(me&&licMap[me])):demoLic;
 const licBlock=p=>{if(isLic(p)&&!hasLic()){toast("🔒 라이센스 보유자만 빌릴 수 있는 장비예요. ‘라이센스’ 탭에서 내 상태를 확인하세요.");return true}return false};
-const setN=p=>+((p.g.match(/\((\d+)\s*set\)/i)||[])[1]||0);
+const setN=p=>+((p.g.match(/\((\d+)\s*set\)/i)||[])[1]||0)||Math.max(0,...p.items.map(i=>+i.s||0));
 const monMain=p=>p.c==="Monitor"&&p.items.length>1?p.items.find(i=>i.n==="Monitor"&&i.q>0):null;
 const hasSet=p=>!!(setN(p)||monMain(p));
 const setUnit=(p,it)=>{const n=setN(p);if(n)return Math.max(1,Math.floor(it.q/n));const m=monMain(p);return m?Math.max(1,Math.round(it.q/m.q)):1};
@@ -1007,7 +1111,7 @@ let actFn=null;
 const act=(title,body,ok,red,fn)=>{$("actT").textContent=title;$("actBody").innerHTML=body;$("actOk").textContent=ok;$("actOk").className=red?"btn red":"btn";$("actErr").textContent="";actFn=fn;$("dAct").showModal()};
 $("actNo").addEventListener("click",()=>$("dAct").close());
 $("fAct").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("actOk");b.disabled=true;try{await actFn();$("dAct").close()}catch(e){$("actErr").textContent=errMsg(e)}b.disabled=false});
-const saveCart=()=>{store.set("eqCart",cart);header()};
+const saveCart=()=>{store.set(CK,cart);header()};
 /* add one set of product p into map m (cart or pick); returns {added, limited} */
 const addSet=(p,m)=>{let added=0,lim=false,short=false;p.items.forEach(it=>{const max=it.q==null?99:it.q,u=it.q==null?1:setUnit(p,it),cur=m[it.id]||0,v=Math.min(max,cur+u);if(cur+u>max)lim=true;if(v>cur){m[it.id]=v;added+=v-cur}if(it.q!=null&&v>Math.max(0,avail(it)))short=true});return {added,lim,short}};
 const SHORT_T="⚠ 지금 대여 가능한 수량보다 많아요. 담을 수는 있고, 겹치는 날은 달력에 빨갛게 표시돼요.";
@@ -1079,13 +1183,13 @@ const header=()=>{
   $("cartBadge").hidden=!ids.length;$("cartBadge").textContent=ids.length;
   $("cartTxt").textContent=`장바구니 ${ids.length}종 · ${n}개`;
   $("cart").classList.toggle("on",ids.length>0&&(view==="shop"||view==="item"));
-  $("manageTab").hidden=!admin;
+  $("manageTab").hidden=!admin;$("schoolsTab").hidden=!owner1;
 };
 const route=()=>{
   let h=(location.hash||"").slice(1)||shopK;
   if(h.startsWith("p-")){view="item";const id=h.slice(2);if(prodId!==id){prodId=id;pick=null}}
   else if(SHOP.some(s=>s.k===h)){view="shop";if(shopK!==h){shopK=h;brand="all"}}
-  else if(["apply","list","license"].includes(h)||h==="manage"&&admin)view=h;
+  else if(["apply","list","license"].includes(h)||h==="manage"&&admin||h==="schools"&&owner1)view=h;
   else view="shop";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
   document.querySelectorAll("nav.tabs a").forEach(a=>{const on=a.dataset.v===view||a.dataset.v==="shop"&&view==="item";on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
@@ -1096,12 +1200,12 @@ window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
 /* ---------- shop ---------- */
 const shop=()=>{
   const ids=Object.keys(cart).length;
-  $("menu").innerHTML=SHOP.map(s=>`<a class="mbtn" href="#${s.k}" aria-current="${s.k===shopK&&!q}">${esc(s.l)}</a>`).join("")+`<a class="mbtn cartb" href="#apply">CART ${ids}</a>`;
+  $("menu").innerHTML=SHOP.filter(s=>s.k!=="set"||isDku||products().some(isSet)).map(s=>`<a class="mbtn" href="#${s.k}" aria-current="${s.k===shopK&&!q}">${esc(s.l)}</a>`).join("")+`<a class="mbtn cartb" href="#apply">CART ${ids}</a>`;
   const s=SHOP.find(x=>x.k===shopK)||SHOP[1];
   const ql=q.trim().toLowerCase();
   let list=products().filter(p=>ql?(p.g+" "+p.items.map(i=>i.g+" "+i.n).join(" ")+" "+p.c).toLowerCase().includes(ql):inShop(p,s.k));
   const cats=[...new Set(list.map(p=>p.c))].slice(0,3);
-  $("banner").innerHTML=`<div class="bn-t"><h2>${ql?"SEARCH":esc(s.l)}</h2><p>${ql?`‘${esc(q.trim())}’ 검색 결과`:esc(s.ko)} · ${list.length}개 장비</p></div><div class="bn-art">${(cats.length?cats:["Camera"]).map(ic).join("")}</div>`;
+  $("banner").innerHTML=`<div class="bn-t"><h2>${ql?"SEARCH":esc(s.l)}</h2><p>${ql?`‘${esc(q.trim())}’ 검색 결과`:s.ko?esc(s.ko)+" · ":""}${list.length}개 장비</p></div><div class="bn-art">${(cats.length?cats:["Camera"]).map(ic).join("")}</div>`;
   const bs=[...new Set(list.map(brandOf))];
   const showB=!ql&&bs.length>1&&bs.length<=12;
   if(!showB||!bs.includes(brand))brand="all";
@@ -1112,12 +1216,12 @@ const shop=()=>{
   const cardOf=p=>{
     const ps=pstat(p),n=inCart(p),single=p.items.length===1&&!p.items[0].n,L=isLic(p),lock=L&&!hasLic();
     const sub=single?(p.items[0].q!=null?`보유 ${p.items[0].q}개`:""):`구성품 ${p.items.length}종`;
-    if(lock)return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,`<span class="pill lic">🔒 LICENSE</span>`+(infoOf(p).v.length?`<span class="pill vd">▶ 영상</span>`:""))}<div class="cb"><span class="br">${esc(p.c)}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a><a class="btn ghost sm add1" href="#license">🔒 라이센스 필요</a></div>`;
-    return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,(L?`<span class="pill lic">🔒 LICENSE</span>`:"")+(n?`<span class="pill inc">담음 ${n}</span>`:"")+(infoOf(p).v.length?`<span class="pill vd">▶ 영상</span>`:""))}<div class="cb"><span class="br">${esc(p.c)}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a>${p.merged?`<a class="btn ghost sm add1" href="#p-${esc(p.id)}">골라 담기 ›</a>`:`<button type="button" class="btn ghost sm add1" data-add1="${esc(p.id)}" ${ps.tot<=0?"disabled":""} aria-label="${esc(p.g)} 1세트 담기">+ 1세트 담기</button>`}</div>`;
+    if(lock)return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,`<span class="pill lic">🔒 LICENSE</span>`+(infoOf(p).v.length?`<span class="pill vd">▶ 영상</span>`:""))}<div class="cb"><span class="br">${esc(catL(p.c))}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a><a class="btn ghost sm add1" href="#license">🔒 라이센스 필요</a></div>`;
+    return `<div class="card"><a class="cl" href="#p-${esc(p.id)}">${phBox(p,(L?`<span class="pill lic">🔒 LICENSE</span>`:"")+(n?`<span class="pill inc">담음 ${n}</span>`:"")+(infoOf(p).v.length?`<span class="pill vd">▶ 영상</span>`:""))}<div class="cb"><span class="br">${esc(catL(p.c))}${isSet(p)?" · SET":""}</span><h3>${esc(p.g)}</h3><span class="subl">${esc(sub)}</span><span class="stt ${ps.cls}">${esc(ps.t)}</span></div></a>${p.merged?`<a class="btn ghost sm add1" href="#p-${esc(p.id)}">골라 담기 ›</a>`:`<button type="button" class="btn ghost sm add1" data-add1="${esc(p.id)}" ${ps.tot<=0?"disabled":""} aria-label="${esc(p.g)} 1세트 담기">+ 1세트 담기</button>`}</div>`;
   };
   const norm2=list.filter(p=>!isLic(p)),lics=list.filter(isLic);
   const licRow=lics.length?`<section class="licrow" aria-label="라이센스 장비"><div class="lich"><b>🔒 라이센스 장비 ${lics.length}</b><span>${hasLic()?"라이센스가 확인돼서 담을 수 있어요.":"촬영 라이센스 보유자만 대여할 수 있어요. 옆으로 넘겨 보세요."}</span></div><div class="lics">${lics.map(cardOf).join("")}</div></section>`:"";
-  $("grid").innerHTML=list.length?licRow+norm2.map(cardOf).join(""):`<div class="empty">찾는 장비가 없어요. 이름을 다르게 검색해 보세요.</div>`;
+  $("grid").innerHTML=list.length?licRow+norm2.map(cardOf).join(""):`<div class="empty">${inv.length?ql?"찾는 장비가 없어요. 이름을 다르게 검색해 보세요.":"이 분류에는 아직 장비가 없어요.":"아직 등록된 장비가 없어요."}${admin&&!ql?` <a href="#manage">기재 관리에서 추가하기</a>`:""}</div>`;
 };
 
 /* ---------- product detail ---------- */
@@ -1143,7 +1247,7 @@ const item=()=>{
   const picked=p.items.some(i=>pick[i.id]);
   $("item").innerHTML=`<div class="crumb"><span><a href="#${s.k}">${esc(s.l)}</a> › ${esc(brandOf(p))} › <b>${esc(p.g)}</b></span><span class="pn">${prev?`<a class="btn ghost sm" href="#p-${esc(prev.id)}" aria-label="이전 장비">‹</a>`:""}${next?`<a class="btn ghost sm" href="#p-${esc(next.id)}" aria-label="다음 장비">›</a>`:""}</span></div>
   <div class="detail"><div>${phBox(p,isLic(p)?`<span class="pill lic">🔒 LICENSE</span>`:"")}${creditOf(p)}${phEdit(p)}</div><div>
-    <span class="hint">${esc(p.c)}${isSet(p)?" · SET":""}</span><h2>${esc(p.g)}</h2><span class="stt ${ps.cls}">${esc(ps.t)}</span>
+    <span class="hint">${esc(catL(p.c))}${isSet(p)?" · SET":""}</span><h2>${esc(p.g)}</h2><span class="stt ${ps.cls}">${esc(ps.t)}</span>
     ${isLic(p)?`<div class="licnote">🔒 <b>라이센스 보유자 전용 장비</b>예요. ${hasLic()?"내 라이센스가 확인됐어요.":`라이센스가 없으면 담을 수 없어요. <a href="#license">내 라이센스 확인</a>`}</div>`:""}<table class="comp"><tbody>${rows}</tbody></table>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${p.merged?"":`<button class="btn ghost" data-set="1" ${isLic(p)&&!hasLic()?"disabled":""}>+ 1세트 추가</button>`}<button class="btn" data-put="1" ${changed&&!(isLic(p)&&!hasLic()&&picked)?"":"disabled"} style="flex:1">${picked||!changed?"장바구니 담기":"장바구니에서 빼기"}</button>${Object.keys(cart).length?`<a class="btn ghost" href="#apply">장바구니 · 신청서 보기</a>`:""}</div>
     <div class="guide">숫자는 <b>오늘 대여 가능</b> / 보유 수량이에요. 가능 수량이 모자라도 담을 수 있어요. 겹치는 날은 <a href="#list">신청·대출 목록</a> 달력에 빨갛게 표시돼서 조교와 조율할 수 있어요. 담은 뒤 장바구니에서 대출 기간과 신청자 정보를 입력하면 학교 양식의 사용신청서가 자동으로 만들어지고, 조교 확인 후 대출이 확정됩니다.</div>
@@ -1151,7 +1255,7 @@ const item=()=>{
 };
 
 /* ---------- cart + application ---------- */
-const meInfo=store.get("eqMe",{});
+const meInfo=store.get(MK,{});
 ["sid","grade","name","phone"].forEach(k=>{if(meInfo[k])$(k).value=meInfo[k]});
 const lockSid=()=>{if(live&&mySid){$("sid").value=mySid;$("sid").readOnly=true;const m=members[me]||{};if(!$("name").value&&m.name)$("name").value=m.name;if(m.grade&&!meInfo.grade)$("grade").value=m.grade}};
 $("from").value=today();$("useFrom").value=today();$("to").value=addDays(3);["from","useFrom","to"].forEach(k=>$(k).min=today());
@@ -1195,7 +1299,7 @@ $("fApply").addEventListener("submit",async ev=>{
   const lk=app.items.map(x=>inv.find(i=>i.id===x.id)).find(it=>it&&itemLic(it));
   if(lk&&!hasLic())return err("🔒 "+lk.g+"은(는) 라이센스 보유자만 빌릴 수 있어요. 장바구니에서 빼거나 라이센스를 먼저 등록하세요.");
   if(live&&!me)return err("로그인한 상태로 열어야 신청할 수 있어요.");
-  store.set("eqMe",{sid:app.sid,grade:app.grade,name:app.name,phone:app.phone});
+  store.set(MK,{sid:app.sid,grade:app.grade,name:app.name,phone:app.phone});
   const b=$("aOk");b.disabled=true;err("");
   try{
     if(live){
@@ -1282,6 +1386,151 @@ const cancel=id=>{
   });
 };
 
+/* ---------- import a filled-in school form (pasted text or an image) into the cart ---------- */
+// built-in aliases: normalized name -> targets. "그룹" = whole set/product, "그룹|구성품" = one part, leading "?" = a guess the student should check
+const ALIAS_RAW={
+  "c300":["Canon C300 (2 set)"],"canonc300":["Canon C300 (2 set)"],
+  "6d":["Canon 6D (4 set)"],"canon6d":["Canon 6D (4 set)"],
+  "cp.2":["Zeiss CP2 (2 set)"],"cp2":["Zeiss CP2 (2 set)"],"zeisscp2":["Zeiss CP2 (2 set)"],
+  "gh4":["Panasonic|LUMIX GH4"],"gh3":["Panasonic|LUMIX GH3"],"gh2":["Panasonic|LUMIX GH2"],
+  "zr":["Nikon ZR (2 set)"],"nikonzr":["Nikon ZR (2 set)"],"니콘zr":["Nikon ZR (2 set)"],
+  "셔틀러":["셔틀러 트라이포드 set"],"카토니":["카토니 트라이포드 set"],
+  "irnd4x5":["IRND Filter 4X5.65"],"irnd4x5.65":["IRND Filter 4X5.65"],"irnd4x4":["IRND Filter 4X4"],
+  "bp":["Black Pro-mist Filter 4X5.65"],"블랙프로미스트":["Black Pro-mist Filter 4X5.65"],"프로미스트":["Black Pro-mist Filter 4X5.65"],
+  "77mm가변nd":["77mm ND"],"77mmnd":["77mm ND"],"77가변nd":["77mm ND"],"82mm가변nd":["82mm ND"],"82mmnd":["82mm ND"],
+  "pl":["?PL Filter|4X5.65"],"pl필터":["?PL Filter|4X5.65"],
+  "노가암":["노가암"],"매직암":["매직암클램프"],
+  "크로지엘그립":["크로지엘 그립 (2 set)"],"무선팔포":["크로지엘 매그넘 무선팔포 (2 set)"],"크로지엘매그넘":["크로지엘 매그넘 무선팔포 (2 set)"],
+  "포타집":["포타집&리백 삼각대"],
+  "hollyland":["HOLLYLAND 무선송수신기 (2 set)"],"홀리랜드":["HOLLYLAND 무선송수신기 (2 set)"],"무선송수신기":["HOLLYLAND 무선송수신기 (2 set)"],
+  "뉴클리어스":["뉴클리어스 M II"],
+  "hdmitohdmi":["HDMI|HDMI to HDMI"],"minihdmi":["HDMI|HDMI to mini"],"hdmitomini":["HDMI|HDMI to mini"],"미니hdmi":["HDMI|HDMI to mini"],
+  "microhdmi":["HDMI|HDMI to micro"],"마이크로hdmi":["HDMI|HDMI to micro"],"hdmitomicro":["HDMI|HDMI to micro"],
+  "sdi숏":["SDI|숏라인"],"sdi숏라인":["SDI|숏라인"],"sdi롱":["SDI|롱라인"],"sdi롱라인":["SDI|롱라인"],
+  "aputure1200x":["Aputure 1200X set"],"1200x":["Aputure 1200X set"],"aputure600c":["Aputure 600C set"],"600c":["Aputure 600C set"],
+  "hmi1.2kw":["Filmgear HMI 1.2Kw"],"hmi":["Filmgear HMI 1.2Kw"],"hmi2.5kw":["Filmgear 2.5Kw"],
+  "dedo650w":["Dedo 650w"],"dedo650":["Dedo 650w"],"dedo150w":["Dedo 150w"],"dedo150":["Dedo 150w"],
+  "c&a":["C stand|Black","Arm|Black","Head|Black"],"minic&a":["C stand|mini","Arm|Short","Head|Black"],
+  "c스탠드":["C stand|Black"],"c스텐드":["C stand|Black"],"cstand":["C stand|Black"],
+  "cboom":["C-boom"],"악어클램프":["?악어그립 대"],"악어집게":["?악어그립 대"],
+  "버터플라이천":["버터플라이|Soft Diffusion"],"버터플라이":["버터플라이"],
+  "지선":["연결선 (지선)|2구"],"릴선":["?릴선|2구"],"사대":["샌드백 (사대)"],"샌드백":["샌드백 (사대)"],
+  "dr680":["DR680"],"p2":["P2"],
+  "와이어리스":["SONY 와이어리스"],"소니와이어리스":["SONY 와이어리스"],"헤드셋":["?헤드셋 (유선)"],
+  "애플박스":["애플 박스"],"idx":["IDX (V마운트 배터리)|배터리"],"4구충전기":["?IDX (V마운트 배터리)|충전기 4구"],
+  "소프트박스":["카메라 소프트박스"],"무전기":["무전기"],
+  "투전기":["?무전기"],"카메라배터리":["?Canon 6D (4 set)|Camera Battery"],"6d배터리":["Canon 6D (4 set)|Camera Battery"],"와이어리스벨트":[],"벨트":[]
+};
+let customAlias={};
+const nrm=s=>String(s||"").toLowerCase().replace(/[\s\-_·•'"`]/g,"").replace(/(\d)\s*set$/,"").replace(/(풀셋|풀세트|세트|셋|set|1set)$/,"");
+const PSEL=p=>"p:"+p.id,ISEL=it=>"i:"+it.id;
+// "그룹" or "그룹|구성품" -> select value
+const selOfName=nm=>{const [g,n]=String(nm).split("|");if(n==null){const p=products().find(x=>x.items.some(i=>i.g===g));if(!p)return"";const sub=p.items.filter(i=>i.g===g);if(sub.length===1)return ISEL(sub[0]);if(p.merged)return ISEL(sub.find(i=>i.q!==0)||sub[0]);return prodSel(p)}const it=inv.find(i=>i.g===g&&(i.n||"")===n);return it?ISEL(it):""};
+const nameOfSel=v=>{if(v.startsWith("p:")){const p=products().find(x=>x.id===v.slice(2));return p?p.items[0].g:""}const it=inv.find(i=>i.id===v.slice(2));return it?(it.n?it.g+"|"+it.n:it.g):""};
+const aliasHit=k=>{const c=customAlias[k];if(c&&c.length)return c.map(x=>({v:selOfName(x),guess:false}));const a=ALIAS_RAW[k];return a?a.map(x=>({v:selOfName(x.replace(/^\?/,"")),guess:x[0]==="?"})):null};
+const bigr=s=>{const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a};
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]};
+const dice=(a,b)=>{if(a===b)return 1;if(a.length<2||b.length<2)return 0;const A=bigr(a),B=bigr(b);let m=0;const used=new Array(B.length).fill(false);A.forEach(x=>{const j=B.findIndex((y,k)=>!used[k]&&y===x);if(j>=0){used[j]=true;m++}});return 2*m/(A.length+B.length)};
+// treat a product as "take the whole thing" when it is a kit (sets, monitors, lights with heads, recorders)
+const isKit=p=>p.items.length>1&&(hasSet(p)||isSet(p)||p.items.some(i=>/^(head|tascam|monitor|무전기|송신기|프레임|matte box)$/i.test(i.n||"")));
+const prodSel=p=>p.items.length===1?ISEL(p.items[0]):isKit(p)?PSEL(p):ISEL(p.items.find(i=>i.q!==0)||p.items[0]);
+const candidates=()=>{const out=[];products().forEach(p=>{const pg=cleanG(p.g);out.push({k:nrm(pg),v:prodSel(p),multi:p.items.length>1&&!isKit(p)});if(p.merged||p.items.length>1)p.items.forEach(it=>{out.push({k:nrm(cleanG(it.g)+(it.n||"")),v:ISEL(it)});if(it.n&&/[가-힣]/.test(it.n)&&it.n.length>=2)out.push({k:nrm(it.n),v:ISEL(it),weak:true})})});return out};
+const matchName=(raw,cands)=>{
+  const k=nrm(raw);if(!k)return{vs:[],conf:"none"};
+  const a=aliasHit(k);if(a&&a.every(x=>x.v))return{vs:a.map(x=>x.v),conf:a.some(x=>x.guess)?"guess":"ok"};
+  const ex=cands.find(c=>c.k===k&&!c.weak);if(ex)return{vs:[ex.v],conf:ex.multi?"guess":"ok"};
+  // an alias contained in the name ("cononcp.2" -> "cp.2"), longest first
+  const keys=[...Object.keys(customAlias),...Object.keys(ALIAS_RAW)].filter(x=>x.length>=3&&k.includes(x)).sort((x,y)=>y.length-x.length);
+  if(keys.length){const h=aliasHit(keys[0]);if(h&&h.every(x=>x.v))return{vs:h.map(x=>x.v),conf:"guess"}}
+  if(!/[a-z가-힣].*[a-z가-힣]/.test(k))return{vs:[],conf:"none"};
+  // one-letter typos (often from image reading): edit distance against aliases
+  let bestA=null;if(k.length>=3)[...Object.keys(customAlias),...Object.keys(ALIAS_RAW)].forEach(x=>{if(x.length<3)return;const s=1-lev(k,x)/Math.max(k.length,x.length);if(s>=.6&&(!bestA||s>bestA.s))bestA={s,x}});
+  if(bestA){const h=aliasHit(bestA.x);if(h&&h.length&&h.every(x=>x.v))return{vs:h.map(x=>x.v),conf:"guess"};if(h&&!h.length)return{vs:[],conf:"none"}}
+  let best=null;cands.forEach(c=>{let s=dice(k,c.k);if(c.weak)return;if(k.length>=2&&c.k.includes(k))s=Math.max(s,.62+.3*k.length/c.k.length);else if(c.k.length>=3&&k.includes(c.k))s=Math.max(s,.6+.3*c.k.length/k.length);if(k.length>=3&&c.k.length>=3&&c.k.length<=k.length+2)s=Math.max(s,1-lev(k,c.k)/Math.max(k.length,c.k.length));if(!best||s>best.s)best={s,c}});
+  return best&&best.s>=.55?{vs:[best.c.v],conf:"guess"}:{vs:[],conf:"none"};
+};
+// split on "/" that are not inside brackets
+const splitTop=s=>{const out=[];let d=0,cur="";for(const ch of s){if(ch==="("||ch==="[")d++;if(ch===")"||ch==="]")d=Math.max(0,d-1);if(ch==="/"&&d===0){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out.map(x=>x.trim()).filter(Boolean)};
+const QTY=/(?:[\*×＊✱]|[+=«~^]+)[\*×＊✱+=«~^]*\s*(\d{1,3})\s*[개ea]*\s*$/i;
+const parseItems=text=>{
+  const cands=candidates(),rows=[];
+  const lines=String(text).replace(/[|｜]/g," ").split(/\r?\n/).filter(l=>!/스태프|연락처|이수자|학\s*번|이\s*름|작\s*품\s*명|대\s*출\s*일|사\s*용\s*기\s*간|서\s*명/.test(l));
+  const toks=[];lines.forEach(l=>{const ts=splitTop(l.replace(/^(촬영|조명|음향|기타|안전)\s*장\s*비/,"").replace(/^그\s*립\s*\/\s*라\s*인/,""));const itemLine=ts.some(t=>QTY.test(t)||/\(.*\*.*\)/.test(t));ts.forEach(t=>toks.push([t,itemLine&&t.length<=30&&/[A-Za-z가-힣].*[A-Za-z가-힣]/.test(t)]))});
+  const one=(t,src)=>{
+    const qm=t.match(QTY);if(!qm){if(src!=="?")return;const m=matchName(t,cands);rows.push({src:t+"  (수량 못 읽음)",qty:1,v:m.vs[0]||"",conf:m.vs.length?"guess":"none",key:nrm(t)});return}const qty=+qm[1];let name=t.slice(0,qm.index).trim();
+    const pm=name.match(/^(.*?)[(\[]([^)\]]*)[)\]]\s*$/);
+    if(pm&&pm[1].trim()){ // base(variants): 노가암(대/중), IRND4X5(3,6,9), BP(1/4,1/8)
+      const base=matchName(pm[1],cands),inside=pm[2].trim(),vars=(inside.includes(",")?inside.split(","):inside.split("/")).map(x=>x.trim()).filter(Boolean);
+      const b0=base.vs.length===1?base.vs[0]:"",p=b0?products().find(x=>b0.startsWith("p:")?x.id===b0.slice(2):x.items.some(i=>"i:"+i.id===b0)):null;
+      const bIt=b0.startsWith("i:")?inv.find(i=>"i:"+i.id===b0):null,pool=p?(p.merged&&bIt?p.items.filter(i=>i.g===bIt.g):p.items):[];
+      if(p&&pool.length>1&&vars.length){vars.forEach(v=>{const nv=nrm(v).replace(/^0\.?/,"");const it=pool.find(i=>{const n=nrm(i.n||"");return n===nrm(v)||n.replace(/^0\.?/,"")===nv||(nv.length>=1&&n.endsWith(nv))});rows.push({src:src||t,part:v,qty,v:it?ISEL(it):"",conf:it?base.conf:"none",key:""})});return}
+      if(base.vs.length){base.vs.forEach(v=>rows.push({src:src||t,qty,v,conf:base.conf,key:nrm(pm[1])}));return}
+    }
+    const m=matchName(name,cands);
+    if(m.vs.length)m.vs.forEach((v,i)=>rows.push({src:src||t,part:m.vs.length>1?String(i+1):"",qty,v,conf:m.conf,key:nrm(name)}));
+    else rows.push({src:src||t,qty,v:"",conf:"none",key:nrm(name)});
+  };
+  toks.forEach(([t,loose])=>{const inner=t.match(/^[^(]*\((.*\*.*)\)\s*$/);if(inner)splitTop(inner[1]).forEach(x=>one(x,t.length>40?x:t));else one(t,loose&&!QTY.test(t)?"?":undefined)});
+  return rows;
+};
+// applicant info written on the form
+const parseHead=text=>{
+  const t=String(text).replace(/[|｜]/g," "),h={},g=(re)=>{const m=t.match(re);return m?m[1].trim():""};
+  h.sid=g(/학\s*번\s*[:：]?\s*(\d{6,10})/);h.name=g(/이\s*름\s*[:：]?\s*([가-힣]{2,5})/);
+  h.phone=g(/연\s*락\s*처\s*[:：]?\s*(01\d[-\s.]?\d{3,4}[-\s.]?\d{4})/);
+  const gr=t.match(/([1-4])\s*학\s*년/);if(gr)h.grade=gr[1]+"학년";else if(/대학원/.test(t.slice(0,200)))h.grade="대학원";
+  const use=t.match(/[☑☒✔✓■▣]\s*(졸업작품|실습작품|개인작품|기타)/);if(use)h.use=use[1];
+  h.title=g(/작\s*품\s*명\s*[:：]?\s*([^\n]+?)\s*(?:\n|대\s*출\s*일|$)/);
+  const yr=m=>{const now=new Date(),y=now.getFullYear(),d=new Date(y,m-1,1);return d<new Date(y,now.getMonth()-2,1)?y+1:y};
+  const ymd2=(m,d)=>m&&d?`${yr(+m)}-${pad(+m)}-${pad(+d)}`:"";
+  const lo=t.match(/대\s*출\s*일\s*[:：]?\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);if(lo)h.from=ymd2(lo[1],lo[2]);
+  const us=t.match(/사\s*용\s*기\s*간\s*[:：]?\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일[^~\-–]*[~\-–]\s*(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일/);if(us){h.useFrom=ymd2(us[1],us[2]);h.to=ymd2(us[3]||us[1],us[4])}
+  h.staff={};[["촬영","cam"],["조명","light"],["음향","sound"],["기타","etc"]].forEach(([w,k])=>{const m=t.match(new RegExp(w+"\\s*(?:\\(사운드\\)\\s*)?스\\s*태\\s*프\\s*\\(?\\s*연\\s*락\\s*처\\s*\\)?\\s*[:：]?\\s*([^\\n/]+)"));if(m&&m[1].trim())h.staff[k]=m[1].trim().slice(0,40)});
+  const sf=t.match(/안\s*전\s*교\s*육\s*이\s*수\s*자\s*\(?\s*연\s*락\s*처\s*\)?\s*[:：]?\s*([^\n]+)/);if(sf)h.safety=sf[1].trim().slice(0,40);
+  return h;
+};
+let impRows=[],impHead={};
+const selOpts=(()=>{let cache=null,ver=null;return()=>{if(cache&&ver===inv)return cache;ver=inv;cache=`<option value="">— 담지 않기 —</option>`+products().map(p=>`<optgroup label="${esc(catL(p.c)+" · "+p.g)}">${p.items.length>1?`<option value="${PSEL(p)}">${esc(cleanG(p.g))} 세트 전체</option>`:""}${p.items.map(it=>`<option value="${ISEL(it)}">${esc(label(it))}</option>`).join("")}</optgroup>`).join("");return cache}})();
+const impShow=()=>{
+  const nOk=impRows.filter(r=>r.v&&r.conf==="ok").length,nG=impRows.filter(r=>r.v&&r.conf==="guess").length,nN=impRows.filter(r=>!r.v).length;
+  const H=impHead,hd=[H.name&&"이름 "+H.name,H.title&&"작품명 「"+H.title+"」",H.from&&"대출 "+md(H.from),H.to&&"반납 "+md(H.to)].filter(Boolean);
+  $("impRes").innerHTML=`<p style="margin:0 0 8px">✅ ${nOk}개 찾음 · <span style="color:var(--amb)">🟡 ${nG}개 확인 필요</span> · <span style="color:var(--red)">⚠ ${nN}개 못 찾음</span></p>
+  ${hd.length?`<label class="agree" style="color:var(--ink);margin-bottom:8px"><input type="checkbox" id="impHead" checked> 신청서 칸도 채우기 (${esc(hd.join(" · "))})</label>`:""}
+  <div class="imptab">${impRows.map((r,i)=>{const L=r.v?selLic(r.v):false;return `<div class="imr ${r.v?r.conf:"none"}"><span class="ic">${!r.v?"⚠":r.conf==="ok"?"✅":"🟡"}</span><span class="src" title="${esc(r.src)}">${esc(r.src)}${r.part?` <b>(${esc(r.part)})</b>`:""}</span><select data-imv="${i}" aria-label="${esc(r.src)} 장비 선택">${selOpts()}</select><input type="number" min="1" max="99" value="${r.qty}" data-imq="${i}" aria-label="수량">${admin&&r.key?`<label class="rem" title="다음부터 이 이름을 이 장비로 바로 찾아요"><input type="checkbox" data-imk="${i}"> 기억</label>`:"<span></span>"}${L&&!hasLic()?`<span class="lk">🔒 라이센스 장비라 담을 수 없어요</span>`:""}</div>`}).join("")}</div>
+  <p class="hint" style="margin-top:8px">🟡는 비슷한 이름으로 추측한 거예요. 맞는지 확인해 주세요. 사이트에 없는 장비(테이프, 건전지 등)는 ‘담지 않기’로 두면 돼요.${admin?" 조교는 ‘기억’을 체크하면 다음부터 그 이름을 바로 찾아요.":""}</p>`;
+  impRows.forEach((r,i)=>{const s=document.querySelector(`[data-imv="${i}"]`);if(s)s.value=r.v||""});
+  $("impGo").hidden=false;
+};
+const selLic=v=>{if(v.startsWith("p:")){const p=products().find(x=>x.id===v.slice(2));return !!(p&&isLic(p))}const it=inv.find(i=>i.id===v.slice(2));return !!(it&&itemLic(it))};
+const impRead=()=>{const t=$("impTxt").value;if(!t.trim())return toast("양식 내용을 붙여 넣거나 이미지를 올려 주세요.");impRows=parseItems(t);impHead=parseHead(t);if(!impRows.length){$("impRes").innerHTML=`<p class="err">‘장비이름*수량’ 형식을 찾지 못했어요. 대출 기재 목록 부분이 들어 있는지 확인해 주세요.</p>`;$("impGo").hidden=true;return}impShow()};
+const impApply=async()=>{
+  let n=0,lk=0,short=false;const remember={};
+  impRows.forEach((r,i)=>{const s=document.querySelector(`[data-imv="${i}"]`),q=document.querySelector(`[data-imq="${i}"]`),k=document.querySelector(`[data-imk="${i}"]`);const v=s?s.value:r.v,qty=Math.max(1,Math.min(99,+(q&&q.value)||r.qty));if(k&&k.checked&&v&&r.key)(remember[r.key]=remember[r.key]||[]).push(nameOfSel(v));if(!v)return;if(selLic(v)&&!hasLic()){lk++;return}
+    if(v.startsWith("p:")){const p=products().find(x=>x.id===v.slice(2));if(!p)return;for(let j=0;j<qty;j++){const res=addSet(p,cart);if(res.short)short=true}n++}
+    else{const it=inv.find(x=>x.id===v.slice(2));if(!it)return;const max=it.q==null?99:it.q;cart[it.id]=Math.min(max,(cart[it.id]||0)+qty);if(it.q!=null&&cart[it.id]>Math.max(0,avail(it)))short=true;n++}});
+  saveCart();
+  const fill=$("impHead");if(fill&&fill.checked){const H=impHead;
+    if(H.sid&&!$("sid").readOnly)$("sid").value=H.sid;["name","phone","title"].forEach(k=>{if(H[k])$(k).value=H[k]});if(H.grade)$("grade").value=H.grade;
+    if(H.use){const r=document.querySelector(`input[name=use][value="${H.use}"]`);if(r)r.checked=true}
+    if(H.from&&H.from>=today()){$("from").value=H.from;$("useFrom").value=H.useFrom&&H.useFrom>=H.from?H.useFrom:H.from}if(H.to&&H.to>=($("from").value||today()))$("to").value=H.to;
+    Object.entries(H.staff||{}).forEach(([k,v])=>{staffVals[k]=v;const el=document.querySelector(`#staff input[data-s="${k}"]`);if(el)el.value=v});staff();if(H.safety)$("safety").value=H.safety}
+  if(admin&&Object.keys(remember).length){const m={...customAlias,...remember};try{if(live)await db.doc("config/alias").set({m,at:Date.now()});else customAlias=m}catch(e){toast(errMsg(e))}}
+  $("dImp").close();clashKey="";cartList();
+  toast(`${n}개 항목을 장바구니에 담았어요.${lk?` 라이센스 장비 ${lk}개는 빠졌어요.`:""}${short?" 일부는 지금 대여 가능 수량보다 많아요.":""}`);
+};
+// image -> text in the browser (nothing is uploaded; the OCR engine and Korean data load from a CDN the first time)
+const loadOCR=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>no({msg:"글자 인식 도구를 불러오지 못했어요. 네트워크를 확인해 주세요."});document.head.appendChild(s)});
+const prepImg=file=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(4,Math.max(1,1700/im.naturalWidth)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(im,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),a=d.data;const W=c.width,H=c.height,y=new Uint8Array(W*H),kill=new Uint8Array(W*H);for(let i=0;i<W*H;i++)y[i]=.299*a[i*4]+.587*a[i*4+1]+.114*a[i*4+2];const LH=Math.round(W*.15),LV=Math.round(H*.02);for(let r=0;r<H;r++){let s=-1;for(let x=0;x<=W;x++){const dk=x<W&&y[r*W+x]<128;if(dk&&s<0)s=x;if(!dk&&s>=0){if(x-s>LH)for(let j=s;j<x;j++)kill[r*W+j]=1;s=-1}}}for(let x=0;x<W;x++){let s=-1;for(let r=0;r<=H;r++){const dk=r<H&&y[r*W+x]<128;if(dk&&s<0)s=r;if(!dk&&s>=0){if(r-s>LV)for(let j=s;j<r;j++)kill[j*W+x]=1;s=-1}}}for(let i=0;i<W*H;i++){const v=kill[i]?255:y[i];a[i*4]=a[i*4+1]=a[i*4+2]=v}g.putImageData(d,0,0);URL.revokeObjectURL(u);c.toBlob(b=>ok(b),"image/png")};im.onerror=()=>no({msg:"이 이미지는 열 수 없어요. PNG나 JPG로 올려 주세요."});im.src=u});
+const impOCR=async file=>{
+  const st=$("impSt");st.textContent="글자 인식 준비 중… (처음 한 번은 10~30초 걸려요)";$("impRes").innerHTML="";$("impGo").hidden=true;
+  try{await loadOCR();const img=await prepImg(file);
+    const w=await Tesseract.createWorker(["kor","eng"],1,{logger:m=>{if(m.status==="recognizing text")st.textContent=`글자 읽는 중… ${Math.round(m.progress*100)}%`}});
+    await w.setParameters({tessedit_pageseg_mode:"4",preserve_interword_spaces:"1"});const r=await w.recognize(img);await w.terminate();
+    $("impTxt").value=r.data.text;st.textContent="읽기 완료. 아래 결과를 확인하고, 틀린 글자는 위 칸에서 고친 뒤 ‘다시 읽기’를 눌러도 돼요.";impRead();
+  }catch(e){st.textContent=errMsg(e)}
+};
+
+document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="impFile"&&t.files&&t.files[0]){impOCR(t.files[0]);t.value="";return}if(t.dataset&&t.dataset.imv!=null){const r=impRows[+t.dataset.imv];if(r){r.v=t.value;if(t.value)r.conf="ok";const row=t.closest(".imr");if(row){row.className="imr "+(t.value?"ok":"none");row.querySelector(".ic").textContent=t.value?"✅":"⚠"}}}});
 /* ---------- calendar ---------- */
 const shiftM=(ym,k)=>{const [y,m]=ym.split("-").map(Number);const d=new Date(y,m-1+k,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)};
 const calView=()=>{
@@ -1311,24 +1560,22 @@ const dayView=d=>{
 };
 
 /* ---------- inventory admin ---------- */
-$("mCat").innerHTML=`<option value="all">전체 분류</option>`+CATS.map(c=>`<option>${esc(c)}</option>`).join("");
-$("nC").innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
-const dirty=()=>!!draft&&JSON.stringify(draft)!==JSON.stringify(inv);
+fillCats();
+const dirty=()=>!!draft&&sigInv(draft)!==sigInv(inv);
 let hist=[];
 const snap=()=>{hist.push(JSON.stringify(draft));if(hist.length>100)hist.shift()};
 const undo=()=>{if(!hist.length)return toast("취소할 작업이 없어요.");draft=JSON.parse(hist.pop());manage();toast("방금 작업을 취소했어요.")};
 const dirtyNote=()=>{$("mUndo").disabled=!hist.length;$("mDirty").textContent=dirty()?"저장하지 않은 변경이 있어요.":""};
 const manage=()=>{
   if(!draft)draft=inv.map(x=>({...x}));
-  $("mRows").innerHTML=draft.filter(it=>mCat==="all"||it.c===mCat).map(it=>`<tr><td class="hint">${esc(it.c)}</td><td><input value="${esc(it.g)}" data-f="g" data-id="${esc(it.id)}" aria-label="구분"></td><td><input value="${esc(it.n)}" data-f="n" data-id="${esc(it.id)}" aria-label="세부 품목"></td><td><input class="q" type="number" min="0" value="${it.q==null?"":esc(it.q)}" placeholder="변동" data-f="q" data-id="${esc(it.id)}" aria-label="수량"></td><td><button class="btn ghost sm" data-mdel="${esc(it.id)}">삭제</button></td></tr>`).join("");
-  dirtyNote();
+  $("mRows").innerHTML=draft.filter(it=>mCat==="all"||it.c===mCat).map(it=>`<tr><td class="hint">${esc(catL(it.c))}</td><td><input value="${esc(it.g)}" data-f="g" data-id="${esc(it.id)}" aria-label="구분"></td><td><input value="${esc(it.n)}" data-f="n" data-id="${esc(it.id)}" aria-label="세부 품목"></td><td><input class="q" type="number" min="0" value="${it.q==null?"":esc(it.q)}" placeholder="변동" data-f="q" data-id="${esc(it.id)}" aria-label="수량"></td><td><button class="btn ghost sm" data-mdel="${esc(it.id)}">삭제</button></td></tr>`).join("");
+  $("mCopy").hidden=isDku||inv.length>50;$("mEmpty").hidden=!!draft.length;dirtyNote();
 };
 $("mRows").addEventListener("focusout",ev=>{delete ev.target.dataset.snapped});
 $("mUndo").addEventListener("click",undo);
 document.addEventListener("keydown",ev=>{if(view!=="manage"||!(ev.ctrlKey||ev.metaKey)||ev.shiftKey||ev.key.toLowerCase()!=="z")return;const a=document.activeElement;if(a&&a.matches("input,textarea")&&a.dataset.snapped)return;ev.preventDefault();undo()});
 $("mRows").addEventListener("input",ev=>{const t=ev.target,it=draft.find(x=>x.id===t.dataset.id);if(!it)return;if(!t.dataset.snapped){snap();t.dataset.snapped="1"}const f=t.dataset.f;it[f]=f==="q"?(t.value===""?null:Math.max(0,+t.value)):t.value;dirtyNote()});
 $("mCat").addEventListener("change",ev=>{mCat=ev.target.value;manage()});
-$("fAdd").addEventListener("submit",ev=>{ev.preventDefault();const g=$("nG").value.trim();if(!g)return toast("구분(장비 이름)을 입력하세요.");snap();draft.push({id:"n"+rid(),c:$("nC").value,g,n:$("nN").value.trim(),q:Math.max(0,+$("nQ").value||0)});$("nG").value="";$("nN").value="";mCat=$("nC").value;$("mCat").value=mCat;manage();toast("추가했어요. ‘변경 저장’을 눌러야 반영돼요.")});
 $("mReset").addEventListener("click",()=>act("기재 리스트로 초기화","<p style='margin:0'>관리 목록을 첨부된 기재 리스트(2025.02.13) 기준으로 되돌립니다. 저장 전까지는 반영되지 않아요.</p>","초기화",true,async()=>{snap();draft=DEFAULT.map(x=>({...x}));manage()}));
 $("mSave").addEventListener("click",async()=>{
   $("mSave").disabled=true;
@@ -1362,13 +1609,13 @@ const licView=()=>{
   $("rosterCnt").textContent=live?`명단 ${rs.length}명 · 가입 ${rs.filter(x=>joined.has(x)).length}명`:"미리보기에서는 저장되지 않아요.";
   $("rosterList").innerHTML=rs.length?rs.map(x=>`<div class="mem"><div><b>${esc(x)}</b> ${esc((roster[x]||{}).name||"")} ${joined.has(x)?'<span class="pill p-done">가입함</span>':'<small style="display:inline">미가입</small>'}</div><button type="button" class="btn ghost sm" data-rdel="${esc(x)}">명단에서 빼기</button></div>`).join(""):`<div class="empty">명단이 비어 있어요. 학생 학번을 먼저 넣어 주세요.</div>`;
   $("admList").innerHTML=Object.keys(admins).length?Object.keys(admins).sort().map(e=>`<div class="mem"><div><b>${esc(e)}</b> ${esc(nameOf(e))}${e===mySid?" <small style='display:inline'>(나)</small>":""}</div>${e===mySid?"":`<button type="button" class="btn ghost sm" data-admdel="${esc(e)}">해제</button>`}</div>`).join(""):`<p class="hint">${live?"추가한 관리자가 없어요. 페이지 주인 계정은 항상 관리자예요.":"미리보기에서는 저장되지 않아요."}</p>`;
-  $("licGear").innerHTML=Object.entries(groups).map(([c,ps])=>`<h4>${esc(c)}</h4>`+ps.map(p=>{const k=p.c+"|"+p.g;return `<label><input type="checkbox" data-lk="${esc(k)}" ${licDraft.has(k)?"checked":""}> ${esc(p.g)}</label>`}).join("")).join("");
+  $("licGear").innerHTML=Object.entries(groups).map(([c,ps])=>`<h4>${esc(catL(c))}</h4>`+ps.map(p=>{const k=p.c+"|"+p.g;return `<label><input type="checkbox" data-lk="${esc(k)}" ${licDraft.has(k)?"checked":""}> ${esc(p.g)}</label>`}).join("")).join("");
 };
 $("licQ").addEventListener("input",ev=>{licQ=ev.target.value;licView()});
 $("licGear").addEventListener("change",ev=>{const k=ev.target.dataset.lk;if(!k||!licDraft)return;ev.target.checked?licDraft.add(k):licDraft.delete(k)});
 $("licGearReset").addEventListener("click",()=>{licDraft=new Set(DEFAULT_LIC);licView();toast("리스트 기준으로 되돌렸어요. 저장해야 반영돼요.")});
 $("licGearSave").addEventListener("click",async()=>{const keys=[...licDraft];try{if(live)await db.doc("config/lic").set({keys,at:Date.now()});else{licKeys=new Set(keys);render()}toast(`라이센스 장비 ${keys.length}개를 저장했어요.`)}catch(e){toast(errMsg(e))}});
-$("fAdm").addEventListener("submit",async ev=>{ev.preventDefault();const e=$("admEmail").value.trim();if(!/^\d{4,12}$/.test(e))return toast("학번을 숫자로 입력해 주세요.");try{if(live)await db.doc("admins/"+e).set({at:Date.now(),by:mySid});else{admins[e]=true;licView()}$("admEmail").value="";toast(e+" 학번을 관리자로 추가했어요. 그 학번으로 가입하면 바로 관리자예요.")}catch(err){toast(errMsg(err))}});
+$("fAdm").addEventListener("submit",async ev=>{ev.preventDefault();const e=$("admEmail").value.trim();if(!/^\d{4,12}$/.test(e))return toast("학번을 숫자로 입력해 주세요.");try{if(live){const b=raw.batch();setTA(b,school,e);await b.commit()}else{admins[e]=true;licView()}$("admEmail").value="";toast(e+" 학번을 관리자로 추가했어요. 그 학번으로 가입하면 바로 관리자예요.")}catch(err){toast(errMsg(err))}});
 $("rosterAdd").addEventListener("click",async()=>{
   const rows=$("rosterIn").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\d{4,12})[\s,\t]*(.*)$/);return m?{sid:m[1],name:m[2].replace(/[,\t]/g," ").trim()}:null});
   if(!rows.length)return toast("‘학번 이름’을 한 줄에 한 명씩 넣어 주세요.");
@@ -1393,6 +1640,165 @@ document.addEventListener("change",async ev=>{
 });
 const delPhoto=async k=>{try{const map={...customPh};delete map[k];if(live)await db.doc("photos/"+encodeURIComponent(k)).delete();else{customPh=map;render()}toast("올린 사진을 지웠어요. 기본 사진(또는 아이콘)으로 돌아가요.")}catch(e){toast(errMsg(e))}};
 
+/* ---------- easy item adding: one at a time, pasted list, copied list ---------- */
+const sigInv=a=>JSON.stringify(a.map(i=>[i.id,i.c,i.g,i.n||"",i.q,i.s||0]));
+const nkey=(c,g,n)=>[c,g,n||""].map(x=>String(x).toLowerCase().replace(/\s+/g,"")).join("|");
+const tidy=(s,n)=>String(s||"").replace(/[|<>]/g," ").replace(/\s+/g," ").trim().slice(0,n);
+/* a name without a part also counts as existing when that product is already there as a set */
+const haveSet=l=>{const a=new Set(l.map(i=>nkey(i.c,i.g,i.n))),b=new Set(l.map(i=>nkey(i.c,i.g)));return r=>a.has(nkey(r.c,r.g,r.n))||!r.n&&b.has(nkey(r.c,r.g))};
+const newItem=(c,g,n,q,s)=>({id:"n"+rid(),c,g,n:n||"",q,...(s?{s}:{})});
+/* adds to the newest saved list, so two 조교 adding at the same time do not overwrite each other */
+const addItems=async list=>{
+  let added=[];
+  const put=base=>{const have=haveSet(base),seen=new Set();added=list.filter(i=>{const k=nkey(i.c,i.g,i.n);if(have(i)||seen.has(k))return false;seen.add(k);return true});return [...base,...added]};
+  if(live)await raw.runTransaction(async t=>{const ref=db.doc("inventory/main"),s=await t.get(ref),d=s.exists&&s.data();t.set(ref,{items:put(d&&Array.isArray(d.items)?d.items:baseInv()),updated:Date.now()})});
+  else inv=put(inv);
+  if(draft){const had=new Set(draft.map(i=>i.id));added.forEach(i=>{if(!had.has(i.id))draft.push({...i})})}
+  hist=[];return added.length;
+};
+const saveMenus=async m=>{const l=cleanMenus(m);if(live)await db.doc("config/cats").set({menus:l,at:Date.now()});setMenus(l)};
+const newMenu=(l,f,i)=>{const used=new Set([...allCats(),...CATS]);let c=l,n=2;while(used.has(c))c=l+" "+n++;return{k:"c"+rid(),l,ko:"",cats:[c],f,i}};
+
+let addPh=null;
+const compRow=(n,q)=>`<div class="cmp"><input class="inp" data-cn maxlength="30" placeholder="구성품 이름 (예: 배터리)" value="${esc(n||"")}" aria-label="구성품 이름"><input class="inp" data-cq type="number" min="0" max="999" value="${q??1}" aria-label="구성품 전체 수량"><button type="button" class="btn ghost sm" data-cx="1" aria-label="구성품 빼기">×</button></div>`;
+const addOne=()=>{
+  addPh=null;const c0=mCat!=="all"?mCat:allCats()[0];
+  act("장비 추가",`<label class="upl" id="anPhL">📷 사진 넣기 (선택)<input type="file" accept="image/*" id="anPh" hidden></label>
+  <label>장비 이름<input id="anG" class="inp" maxlength="40" placeholder="예: Sony FX3" autocomplete="off"></label>
+  <div class="row"><label>분류<select id="anC" class="inp">${catOpts(c0)}</select></label><label>수량<input id="anQ" class="inp" type="number" min="0" max="999" value="1"></label></div>
+  <details id="anD"><summary>세트 구성품도 넣기 (선택)</summary><p class="hint" style="margin:6px 0">위 수량은 <b>세트 수</b>가 돼요. 아래에는 구성품마다 <b>전체 수량</b>을 적어 주세요. 예: 2세트에 배터리가 2개씩이면 4</p><div id="anL"></div><button type="button" class="btn ghost sm" data-cadd="1">+ 구성품</button></details>`,"추가",false,async()=>{
+    const g=tidy($("anG").value,40),c=$("anC").value,q=Math.max(0,Math.min(999,Math.round(+$("anQ").value||0)));
+    if(!g)throw{msg:"장비 이름을 적어 주세요."};
+    const comps=[...document.querySelectorAll("#anL .cmp")].map(r=>({n:tidy(r.querySelector("[data-cn]").value,30),q:Math.max(0,Math.min(999,Math.round(+r.querySelector("[data-cq]").value||0)))})).filter(x=>x.n);
+    if(inv.some(i=>nkey(i.c,i.g)===nkey(c,g)))throw{msg:"같은 분류에 같은 이름의 장비가 이미 있어요. 수량은 아래 목록에서 고칠 수 있어요."};
+    if(new Set(comps.map(x=>nkey("","",x.n))).size<comps.length)throw{msg:"구성품 이름이 겹쳐요."};
+    const n=await addItems(comps.length?comps.map(x=>newItem(c,g,x.n,x.q,q)):[newItem(c,g,"",q)]);
+    if(!n)throw{msg:"이미 있는 장비예요."};
+    let ph="";
+    if(addPh){const k=c+"|"+g;try{if(live)await db.doc("photos/"+encodeURIComponent(k)).set({data:addPh,at:Date.now(),by:me});else customPh={...customPh,[k]:{url:addPh}}}catch(e){ph=" 사진은 올리지 못했어요. 장비 화면에서 다시 올려 주세요."}}
+    addPh=null;mCat=c;fillCats();render();toast(`${g}을(를) 추가했어요.${ph}`);
+  });
+  setTimeout(()=>$("anG").focus(),50);
+};
+
+/* pasted list -> rows. Reads Excel columns (with or without a header row) and plain lines such as "Sony FX3 x2" */
+const SYN=[[/^(카메라|캠코더|바디|camera)$/,"Camera"],[/^(렌즈|lens)$/,"Lens"],[/^(필터|filter)$/,"Filter"],[/^(삼각대|트라이포드|tripod)$/,"Tripod"],[/^(그립|grip)$/,"Grip"],[/^(모니터|monitor)$/,"Monitor"],[/^(조명|라이트|light|lighting)$/,"Light"],[/^(스탠드|스텐드|stand)$/,"Stand"],[/^(마이크|음향|오디오|사운드|동시녹음|mic|audio|sound)$/,"Mic"],[/^(녹음기|레코더|recorder)$/,"Tascam"],[/^(라인|케이블|전선|cable|line)$/,"Line"],[/^(소모품)$/,"소모품"],[/^(기타|악세사리|액세서리|소품|배터리|etc|acc)$/,"ETC"]];
+const catOfText=t=>{const k=String(t||"").toLowerCase().replace(/[\s\[\]【】#:：<>()·장비류]/g,"");if(!k)return"";const m=SHOP.find(s=>s.cats&&s.l.toLowerCase().replace(/[\s장비류]/g,"")===k);if(m)return m.cats[0];const c=allCats().find(x=>x.toLowerCase().replace(/[\s장비류]/g,"")===k);if(c)return c;const s=SYN.find(([r])=>r.test(k));return s&&allCats().includes(s[1])?s[1]:""};
+const GUESS=[[/모니터|monitor|atomos|smallhd/i,"Monitor"],[/마이크|mic\b|샷건|붐폴|와이어리스|sennheiser|rode/i,"Mic"],[/녹음기|레코더|zoom\s*[hf]\d|tascam|dr-?\d/i,"Tascam"],[/필터|filter|\bnd\b|cpl/i,"Filter"],[/스탠드|스텐드|stand|콤보/i,"Stand"],[/삼각대|트라이포드|tripod|manfrotto|맨프로토|셔틀러/i,"Tripod"],[/짐벌|ronin|로닌|슬라이더|달리|클램프|노가암|그립/i,"Grip"],[/조명|aputure|어퓨쳐|dedo|kino|arri|led|\d+w\b|hmi/i,"Light"],[/렌즈|lens|\d+\s*mm|f\/?\d\.\d/i,"Lens"],[/케이블|cable|hdmi|sdi|릴선|멀티탭|연장선/i,"Line"],[/카메라|camera|canon|sony|nikon|panasonic|lumix|blackmagic|bmpcc|캐논|소니|니콘/i,"Camera"]];
+const guessCat=g=>{const c=GUESS.find(([r,c])=>r.test(g)&&allCats().includes(c));return c?c[1]:allCats().includes("ETC")?"ETC":allCats().slice(-1)[0]};
+const qOf=t=>{const m=String(t).trim().match(/^[x×*]?\s*(\d{1,3})\s*(?:개|대|ea|set|세트|조|장|벌)?$/i);return m?+m[1]:null};
+let bulk=[];
+const parseList=text=>{
+  const out=[];let cat="",catNew="",name="",head=null;
+  const setCat=t=>{const c=catOfText(t);cat=c;catNew=c?"":tidy(t.replace(/[\[\]【】#:：]/g," "),20)};
+  const push=(g,n,q,sure)=>{g=tidy(g,40);n=tidy(n,30);if(!g)return;const c=cat||(catNew?"+"+catNew:guessCat(g));out.push({c,g,n,q:q??1,chk:!sure||!(cat||catNew),on:true})};
+  for(const line of String(text).split(/\r?\n/)){
+    if(!line.trim())continue;
+    let cells=line.includes("\t")?line.split("\t"):line.includes(",")&&line.split(",").some(x=>qOf(x)!=null)||/분류.*,|,.*수량/.test(line)||head&&line.includes(",")?line.split(","):null;
+    if(cells){
+      cells=cells.map(x=>x.trim().replace(/^"|"$/g,""));
+      if(!head){const h={};cells.forEach((x,i)=>{if(qOf(x)!=null)return;if(/수량|개수|대수|보유/.test(x))h.q??=i;else if(/구성|세부|부속/.test(x))h.n??=i;else if(/분류|종류|카테고리/.test(x))h.c??=i;else if(/장비|기재|품명|품목|이름|모델|제품/.test(x))h.g??=i;else if(/^구분$/.test(x))h.x=i});
+        if(h.x!=null){if(h.g==null)h.g=h.x;else h.c??=h.x}
+        if(h.g!=null&&(h.q!=null||h.c!=null)){head=h;continue}}
+      if(head){const at=k=>head[k]!=null?cells[head[k]]||"":"";const c=at("c");if(c)setCat(c);const g=at("g"),n=at("n");if(c&&!g&&!n)continue;if(g)name=g;const q=qOf(at("q"));if(name&&(g||n))push(name,n,q,q!=null);continue}
+      let qi=-1;cells.forEach((x,i)=>{if(qOf(x)!=null)qi=i});
+      let tx=cells.slice(0,qi<0?cells.length:qi);if(tx.length>1&&/^\d+$/.test(tx[0]))tx=tx.slice(1);
+      const q=qi<0?null:qOf(cells[qi]);
+      if(tx.length>=3){if(tx[0])setCat(tx[0]);if(tx[1])name=tx[1];push(name,tx[2],q,q!=null)}
+      else if(tx.length===2){if(catOfText(tx[0])){setCat(tx[0]);name=tx[1];push(name,"",q,q!=null)}else if(!tx[0]&&!name){name=tx[1];push(name,"",q,q!=null)}else{if(tx[0])name=tx[0];push(name,tx[1],q,q!=null)}}
+      else if(tx[0]){if(q==null&&catOfText(tx[0]))setCat(tx[0]);else{name=tx[0];push(name,"",q,q!=null)}}
+      continue;
+    }
+    let s=line.trim().replace(/^[-•·▪*]\s+/,"").replace(/^\d{1,3}[.)]\s+/,"");
+    if(/^[\[【#]/.test(s)||/[:：]$/.test(s)){setCat(s);continue}
+    let m=s.match(/^(.*?)\s*(?:(?:\sx|[×*:：])\s*(\d{1,3})\s*(?:개|대|ea|세트|set)?|(\d{1,3})\s*(?:개|대|ea|세트|조|장))$/i);
+    if(m&&m[1].trim()){push(m[1],"",+(m[2]||m[3]),true);continue}
+    if(catOfText(s)){setCat(s);continue}
+    m=s.match(/^(.*\S)\s+(\d{1,2})$/);if(m)push(m[1],"",+m[2],false);else push(s,"",null,false);
+  }
+  return out;
+};
+const bulkShow=()=>{
+  const have=haveSet(inv),news=[...new Set(bulk.map(r=>r.c).filter(c=>c[0]==="+"))];
+  const n=bulk.filter(r=>r.on&&!have(r)).length,dup=bulk.filter(r=>have(r)).length;
+  $("blRes").innerHTML=bulk.length?`<p style="margin:0 0 8px"><b>${n}개 품목</b>을 추가해요.${dup?` 이미 있는 ${dup}개는 건너뛰어요.`:""}${news.length?` 새 분류 ${news.map(c=>"‘"+esc(c.slice(1))+"’").join(", ")}도 만들어요.`:""} <span class="hint">🟡는 분류나 수량을 추측한 줄이에요.</span></p><div class="imptab">${bulk.map((r,i)=>{const d=have(r);return `<div class="blr${r.chk?" guess":""}${d||!r.on?" off":""}"><select data-bl="c" data-i="${i}" aria-label="분류">${catOpts(r.c)}${news.map(c=>`<option value="${esc(c)}" ${c===r.c?"selected":""}>+ ${esc(c.slice(1))} (새 분류)</option>`).join("")}</select><input data-bl="g" data-i="${i}" value="${esc(r.g)}" maxlength="40" aria-label="장비 이름"><input data-bl="n" data-i="${i}" value="${esc(r.n)}" maxlength="30" placeholder="구성품 (없으면 비움)" aria-label="구성품"><input data-bl="q" data-i="${i}" type="number" min="0" max="999" value="${r.q}" aria-label="수량"><button type="button" class="btn ghost sm" data-blx="${i}">${d?"있음":r.on?"빼기":"넣기"}</button></div>`}).join("")}</div>`:`<p class="err">읽을 수 있는 장비가 없어요. 한 줄에 하나씩 ‘장비 이름 수량’으로 적어 주세요.</p>`;
+  $("blGo").hidden=!n;$("blGo").textContent=n+"개 추가";
+};
+const bulkSave=async()=>{
+  const b=$("blGo");b.disabled=true;$("blErr").textContent="";
+  try{
+    const rows=bulk.filter(r=>r.on&&tidy(r.g,40)),news=[...new Set(rows.map(r=>r.c).filter(c=>c[0]==="+"))],map={};
+    if(news.length){const base=(menusSaved||SHOP_BASE.slice(1)).map(m=>({...m}));news.forEach(c=>{const m=newMenu(c.slice(1),"etc","box");while(base.some(x=>x.cats.includes(m.cats[0])))m.cats[0]+=" 2";map[c]=m.cats[0];base.push(m)});await saveMenus(base)}
+    const n=await addItems(rows.map(r=>newItem(map[r.c]||r.c,tidy(r.g,40),tidy(r.n,30),r.q)));
+    $("dBulk").close();mCat="all";fillCats();render();toast(`${n}개 품목을 추가했어요.`);
+  }catch(e){$("blErr").textContent=errMsg(e)}
+  b.disabled=false;
+};
+const copyDku=()=>act("단국대 목록 가져오기",`<p style="margin:0">단국대 기재 ${DEFAULT.length}개 품목을 이 학교 목록에 복사해요. 수량도 단국대 기준이니, 가져온 뒤 <b>우리 학교 수량으로 고치고 없는 장비는 지워 주세요.</b></p>`,"가져오기",false,async()=>{const n=await addItems(DEFAULT.map(i=>newItem(i.c==="4X4 Frame"?"SCRIM":i.c,i.g,i.n,i.q)));render();toast(`${n}개 품목을 가져왔어요.`)});
+
+/* ---------- category editor ---------- */
+let catD=[];
+const catEdit=()=>{catD=(menusSaved||SHOP_BASE.slice(1)).map(m=>({...m,cats:[...m.cats]}));catShow();$("ctErr").textContent="";$("ctN").value="";$("ctI").innerHTML=ICONS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");$("ctI").value="box";$("ctF").innerHTML=FSEC.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");$("ctF").value="etc";$("dCat").showModal()};
+const FSEC=FORM.filter(f=>f.k!=="safety").map(f=>[f.k,f.k==="camgrip"?"촬영 그립 / 라인":f.k==="lightgrip"?"조명 그립 / 라인":f.l]);
+const catShow=()=>{$("ctL").innerHTML=catD.map((m,i)=>{const n=inv.filter(x=>m.cats.includes(x.c)).length;return `<div class="ctr"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#s-${esc(m.i||ICON[m.cats[0]]||"box")}"/></svg><input class="inp" data-ct="${i}" value="${esc(m.l)}" maxlength="20" aria-label="분류 이름"><span class="hint">${n}개</span><span class="ctb"><button type="button" class="btn ghost sm" data-ctm="${i}" data-d="-1" ${i?"":"disabled"} aria-label="위로">↑</button><button type="button" class="btn ghost sm" data-ctm="${i}" data-d="1" ${i<catD.length-1?"":"disabled"} aria-label="아래로">↓</button><button type="button" class="btn ghost sm" data-ctx="${i}">삭제</button></span></div>`}).join("")};
+const catSave=async()=>{
+  const b=$("ctGo");b.disabled=true;$("ctErr").textContent="";
+  try{const l=catD.map(m=>({...m,l:tidy(m.l,20)}));if(l.some(m=>!m.l))throw{msg:"이름이 빈 분류가 있어요."};if(new Set(l.map(m=>m.l.toLowerCase())).size<l.length)throw{msg:"이름이 같은 분류가 있어요."};if(!l.length)throw{msg:"분류는 하나 이상 있어야 해요."};
+    await saveMenus(l);$("dCat").close();render();toast("분류를 저장했어요.")}catch(e){$("ctErr").textContent=errMsg(e)}
+  b.disabled=false;
+};
+
+/* ---------- schools (app owner only) ---------- */
+const SAMPLE=()=>[["Camera","Sony FX3","Body",2,2],["Camera","Sony FX3","배터리",4,2],["Camera","Sony FX3","충전기",2,2],["Lens","Sigma 18-35mm","",1],["Lens","Sigma 50-100mm","",1],["Tripod","Manfrotto 삼각대","",3],["Monitor","5인치 모니터","",2],["Light","Aputure 300D","",2],["Stand","C스탠드","",6],["Mic","샷건 마이크","",2],["ETC","카드 리더기","",3]].map(a=>newItem(...a));
+const DKU_COPY=()=>DEFAULT.map(i=>newItem(i.c==="4X4 Frame"?"SCRIM":i.c,i.g,i.n,i.q));
+const setTA=(b,s,sid)=>{b.set(raw.doc(inSch(s,"admins/"+sid)),{at:Date.now(),by:mySid});b.set(raw.doc(inSch(s,"roster/"+sid)),{name:"조교",at:Date.now()},{merge:true})};
+const makeSchool=async(name,start,sid)=>{
+  name=tidy(name,30);if(name.length<2)throw{msg:"학교 이름을 적어 주세요."};
+  if(sid&&!/^\d{4,12}$/.test(sid))throw{msg:"조교 학번은 숫자로 적어 주세요."};
+  if(Object.values(schools).some(x=>x.name===name))throw{msg:"같은 이름의 학교가 이미 있어요."};
+  const id="s"+Math.random().toString(36).slice(2,9).padEnd(7,"0");
+  if(live){const b=raw.batch();b.set(raw.doc("schools/"+id),{name,at:Date.now()});if(start!=="empty")b.set(raw.doc(inSch(id,"inventory/main")),{items:start==="copy"?DKU_COPY():SAMPLE(),updated:Date.now()});if(sid)setTA(b,id,sid);await b.commit()}
+  else store.set("eqDemoSch",{...store.get("eqDemoSch",{}),[id]:{name,start}});
+  await loadSchools();schoolsView();return id;
+};
+const schoolsView=()=>{
+  const l=Object.entries(schools).sort((a,b)=>a[0]==="dku"?-1:b[0]==="dku"?1:a[1].name.localeCompare(b[1].name,"ko"));
+  $("scL").innerHTML=l.map(([k,v])=>`<div class="mem"><div><b>${esc(v.name)}</b>${k===school?' <span class="pill p-done">지금 보는 학교</span>':""}${v.hidden?' <span class="pill p-rej">숨김</span>':""}<small>${esc(schoolLink(k))}</small></div><span class="ctb">${k===school?"":`<button type="button" class="btn sm" data-sch="${esc(k)}">열기</button>`}<button type="button" class="btn ghost sm" data-sclink="${esc(k)}">링크 복사</button>${k==="dku"?"":`<button type="button" class="btn ghost sm" data-scta="${esc(k)}">조교 지정</button><button type="button" class="btn ghost sm" data-scname="${esc(k)}">이름 수정</button><button type="button" class="btn ghost sm" data-schide="${esc(k)}">${v.hidden?"다시 보이기":"숨기기"}</button>`}</span></div>`).join("");
+  $("scDemo").hidden=l.some(([,v])=>v.name==="예시대학교");
+};
+const setSchool=async(k,x)=>{if(live)await raw.doc("schools/"+k).set(x,{merge:true});else{const m=store.get("eqDemoSch",{});m[k]={...(m[k]||schools[k]),...x};store.set("eqDemoSch",m)}await loadSchools();schoolsView()};
+const wrapErr=async f=>{try{await f()}catch(e){toast(e&&e.code==="permission-denied"?"권한이 없어요. 새 보안 규칙을 Firebase에 게시했는지 확인해 주세요.":errMsg(e))}};
+$("fSchool").addEventListener("submit",ev=>{ev.preventDefault();wrapErr(async()=>{const sid=$("scSid").value.trim();const n=$("scN").value;await makeSchool(n,$("scS").value,sid);$("scN").value=$("scSid").value="";toast(sid?"학교를 만들었어요. 링크를 조교에게 보내 주세요.":"학교를 만들었어요. ‘조교 지정’으로 담당자를 정해 주세요.")})});
+
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("button");if(!t)return;const D=t.dataset;
+  if(t.id==="schBtn"||t.id==="gSwap")schoolPick();
+  else if(D.sch)chooseSchool(D.sch);
+  else if(t.id==="mAdd")addOne();
+  else if(t.id==="mBulk"){bulk=[];$("blT").value="";$("blRes").innerHTML="";$("blErr").textContent="";$("blGo").hidden=true;$("dBulk").showModal()}
+  else if(t.id==="mCats")catEdit();
+  else if(t.id==="mCopy")copyDku();
+  else if(D.cadd)$("anL").insertAdjacentHTML("beforeend",compRow("",$("anQ").value));
+  else if(D.cx)t.closest(".cmp").remove();
+  else if(t.id==="blRead"){if(!$("blT").value.trim())return toast("목록을 붙여 넣어 주세요.");bulk=parseList($("blT").value);bulkShow()}
+  else if(t.id==="blGo")bulkSave();
+  else if(D.blx){const r=bulk[+D.blx];r.on=!r.on;bulkShow()}
+  else if(D.ctm){const i=+D.ctm,j=i+(+D.d);if(catD[j]){[catD[i],catD[j]]=[catD[j],catD[i]];catShow()}}
+  else if(D.ctx){const i=+D.ctx,n=[...inv,...(draft||[])].some(x=>catD[i].cats.includes(x.c));if(n)$("ctErr").textContent="장비가 들어 있는 분류는 지울 수 없어요. 장비를 먼저 지워 주세요.";else{$("ctErr").textContent="";catD.splice(i,1);catShow()}}
+  else if(t.id==="ctAdd"){const l=tidy($("ctN").value,20);if(!l)return $("ctErr").textContent="새 분류 이름을 적어 주세요.";$("ctErr").textContent="";const m=newMenu(l,$("ctF").value,$("ctI").value);while(catD.some(x=>x.cats.includes(m.cats[0])))m.cats[0]+=" 2";catD.push(m);$("ctN").value="";catShow()}
+  else if(t.id==="ctGo")catSave();
+  else if(t.id==="scDemo")wrapErr(async()=>{await makeSchool("예시대학교","sample","");toast("예시대학교를 만들었어요. ‘열기’를 눌러 보세요.")});
+  else if(D.sclink){const u=schoolLink(D.sclink);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("링크를 복사했어요."),()=>act("학교 링크",`<p style="margin:0;word-break:break-all">${esc(u)}</p>`,"닫기",false,async()=>{}))}
+  else if(D.scta){const k=D.scta;act(schools[k].name+" 조교 지정",`<p class="hint" style="margin:0">이 학번으로 학교 링크에서 가입하면 바로 조교(관리자)가 돼요. <b>지정한 뒤 바로 가입하라고 알려 주세요.</b></p><label>조교 학번<input id="taSid" class="inp" inputmode="numeric" maxlength="12"></label>`,"지정",false,async()=>{const s=$("taSid").value.trim();if(!/^\d{4,12}$/.test(s))throw{msg:"학번을 숫자로 적어 주세요."};if(live){const b=raw.batch();setTA(b,k,s);await b.commit()}toast(s+" 학번을 조교로 지정했어요.")})}
+  else if(D.scname){const k=D.scname;act("학교 이름 수정",`<label>학교 이름<input id="scNew" class="inp" maxlength="30" value="${esc(schools[k].name)}"></label>`,"저장",false,async()=>{const n=tidy($("scNew").value,30);if(n.length<2)throw{msg:"학교 이름을 적어 주세요."};await setSchool(k,{name:n})})}
+  else if(D.schide){const k=D.schide,h=!schools[k].hidden;wrapErr(async()=>{await setSchool(k,{hidden:h});toast(h?"학교 고르기 화면에서 숨겼어요. 데이터는 그대로 남아요.":"다시 보이게 했어요.")})}
+});
+document.addEventListener("input",ev=>{const D=ev.target.dataset;if(D.ct!==undefined)catD[+D.ct].l=ev.target.value});
+document.addEventListener("change",async ev=>{const t=ev.target,D=t.dataset;
+  if(D.bl){const r=bulk[+D.i];r[D.bl]=D.bl==="q"?Math.max(0,Math.min(999,Math.round(+t.value||0))):t.value;r.chk=false;bulkShow()}
+  else if(t.id==="anPh"&&t.files[0]){try{addPh=await shrink(t.files[0]);const L=$("anPhL");L.style.backgroundImage=`url(${addPh})`;L.classList.add("has")}catch(e){$("actErr").textContent=errMsg(e)}}
+});
+
 /* ---------- render + events ---------- */
 const render=()=>{
   header();
@@ -1402,8 +1808,12 @@ const render=()=>{
   else if(view==="list"){calView();stChips();reqs()}
   else if(view==="manage")manage();
   else if(view==="license")licView();
+  else if(view==="schools")schoolsView();
 };
 document.addEventListener("click",ev=>{
+  if(ev.target.closest("#impOpen")){$("impSt").textContent="";$("dImp").showModal();return}
+  if(ev.target.closest("#impRead")){impRead();return}
+  if(ev.target.closest("#impGo")){impApply();return}
   const cell=ev.target.closest("td[data-day]");if(cell){dayView(cell.dataset.day);return}
   const t=ev.target.closest("button");if(!t)return;const D=t.dataset;
   if(D.calm!==undefined){calM=D.calm==="0"?today().slice(0,7):shiftM(calM||today().slice(0,7),+D.calm);calView()}
@@ -1463,14 +1873,16 @@ const demo=()=>{
 const cfg=window.FIREBASE_CONFIG||{};
 const ready=!!(window.firebase&&cfg.apiKey&&!/^여기에/.test(cfg.apiKey));
 // example data only in preview mode; the real site starts empty until the login and data arrive
-if(!ready)demo();
+const demoOther=()=>{me="demo";admin=true;const st=(store.get("eqDemoSch",{})[school]||{start:"sample"}).start;inv=st==="copy"?DKU_COPY():st==="empty"?[]:SAMPLE()};
+if(!ready){owner1=true;isDku?demo():demoOther();loadSchools()}
+paintSchool();
 route();
 if(!ready)note("미리보기 모드: 예시 신청이며 저장되지 않아요. firebase-config.js를 채우면 실제로 저장되고 모두가 같은 목록을 써요.");
 else{
   note("로그인 확인 중…");
   firebase.initializeApp(cfg);
-  fbAuth=firebase.auth();
-  const DOM="dku-rental.example.com",em=x=>x+"@"+DOM,owner=String(cfg.ownerId||"").replace(/^여기에.*/,"");
+  fbAuth=firebase.auth();raw=firebase.firestore();
+  const DOM="dku-rental.example.com",em=x=>x+"@"+(isDku?"":school+".")+DOM,schOf=e=>{const m=String(e||"").match(/^\d+@(?:([a-z0-9]+)\.)?dku-rental\.example\.com$/);return m?m[1]||"dku":""},owner=String(cfg.ownerId||"").replace(/^여기에.*/,"");
   let gm="in";
   const gMode=m=>{gm=m;document.querySelectorAll("[data-gm]").forEach(b=>b.classList.toggle("on",b.dataset.gm===m));$("gUp").hidden=$("gPw2L").hidden=m!=="up";$("gGo").textContent=m==="up"?"가입하고 들어가기":"로그인";$("gPw").autocomplete=m==="up"?"new-password":"current-password";$("gHint").textContent=m==="up"?"비밀번호는 6자 이상. 이메일은 필요 없어요.":"비밀번호를 잊었으면 조교에게 말해 주세요.";$("gErr").textContent=""};
   document.querySelectorAll("[data-gm]").forEach(b=>b.addEventListener("click",()=>gMode(b.dataset.gm)));
@@ -1485,39 +1897,55 @@ else{
         const name=$("gName").value.trim();
         if(!name)throw{msg:"이름을 입력해 주세요."};
         if(pw!==$("gPw2").value)throw{msg:"비밀번호 확인이 달라요."};
-        if(x!==owner){const r=await Promise.race([firebase.firestore().doc("roster/"+x).get().then(d=>d.exists?1:0,()=>-1),new Promise(z=>setTimeout(()=>z(-1),10000))]);if(r<0)throw{msg:"서버에 연결하지 못했어요. 네트워크를 확인하고 다시 해 주세요."};if(!r)throw{msg:"가입 허용 명단에 없는 학번이에요. 조교에게 명단 등록을 요청해 주세요."}}
+        if(!isDku||x!==owner){const r=await Promise.race([raw.doc(inSch(school,"roster/"+x)).get().then(d=>d.exists?1:0,()=>-1),new Promise(z=>setTimeout(()=>z(-1),10000))]);if(r<0)throw{msg:"서버에 연결하지 못했어요. 네트워크를 확인하고 다시 해 주세요."};if(!r)throw{msg:"가입 허용 명단에 없는 학번이에요. 조교에게 명단 등록을 요청해 주세요."}}
         pending={name,grade:$("gGrade").value};
         await fbAuth.createUserWithEmailAndPassword(em(x),pw);
-      }else await fbAuth.signInWithEmailAndPassword(em(x),pw);
+      }else{
+        try{await fbAuth.signInWithEmailAndPassword(em(x),pw)}
+        catch(e){if(isDku||x!==owner)throw e;await fbAuth.signInWithEmailAndPassword(x+"@"+DOM,pw)} // the app owner has one account for every school
+      }
     }catch(e){
       pending=null;const c=e&&e.code||"";
       E(e&&e.msg||(c==="auth/email-already-in-use"?"이미 가입된 학번이에요. 로그인해 주세요. 가입한 적이 없다면 조교에게 알려 주세요.":/wrong-password|invalid-credential|user-not-found|invalid-login|invalid-email/.test(c)?"학번 또는 비밀번호가 맞지 않아요.":c==="auth/too-many-requests"?"시도가 너무 많아요. 잠시 뒤 다시 해 주세요.":c==="auth/network-request-failed"?"네트워크 연결을 확인해 주세요.":c==="auth/operation-not-allowed"?"관리자가 Firebase에서 ‘이메일/비밀번호’ 로그인을 아직 켜지 않았어요.":"로그인하지 못했어요. ("+c+")"));
     }finally{b.disabled=false}
   });
   let started=false;
+  const gateFor=async()=>{
+    const show=p=>{$("gPick").hidden=!p;$("gSeg").hidden=$("fGate").hidden=p;$("gSch").parentElement.hidden=p;if(p)$("gList").innerHTML=schBtns()};
+    show(!picked);if(!picked)$("gList").innerHTML=`<p class="hint">학교 목록을 불러오는 중…</p>`;
+    const ok=await loadSchools(),n=schList().length;
+    show(ok&&(!schools[school]||!picked&&n>1));
+  };
   fbAuth.onAuthStateChanged(u=>{
-    if(!u){if(started){location.reload();return}$("gate").hidden=false;$("who").hidden=true;note("");const m=sessionStorage.getItem("gMsg");if(m){$("gErr").textContent=m;sessionStorage.removeItem("gMsg")}return}
+    if(leaving)return;
+    if(!u){if(started){location.reload();return}gateFor();$("gate").hidden=false;$("who").hidden=true;note("");const m=sessionStorage.getItem("gMsg");if(m){$("gErr").textContent=m;sessionStorage.removeItem("gMsg")}return}
+    const us=schOf(u.email);owner1=!!(owner&&us==="dku"&&u.email.split("@")[0]===owner);
+    if(!us){fbAuth.signOut();return}
+    if(!owner1&&us!==school){goSchool(us);return}
+    if(!picked)store.set("eqSchool",school);
+    loadSchools();
     $("gate").hidden=true;
     $("who").hidden=false;$("who").innerHTML=`<span id="whoT">${esc((u.email||"").split("@")[0])}</span><button type="button" id="gOut">로그아웃</button>`;
     $("gOut").addEventListener("click",()=>fbAuth.signOut());
     if(!started){started=true;start(u,owner)}
   });
 }
-const setWho=()=>{const t=$("whoT");if(!t)return;const m=members[me]||{};t.textContent=`${m.name?m.name+" · ":""}${mySid}${admin?" · 관리자":""}`};
+const setWho=()=>{const t=$("whoT");if(!t)return;const m=members[me]||{};t.textContent=`${m.name?m.name+" · ":""}${mySid}${admin?owner1?" · 앱 주인":" · 관리자":""}`};
 async function start(u,owner){
-  db=firebase.firestore();me=u.uid;mySid=(u.email||"").split("@")[0];
-  admin=!!(owner&&owner===mySid);
-  if(!admin){try{admin=(await db.doc("admins/"+mySid).get()).exists}catch(e){admin=false}}
-  if(!admin){let ok=false;try{ok=(await db.doc("roster/"+mySid).get()).exists}catch(e){}
+  db={doc:p=>raw.doc(inSch(school,p)),collection:p=>raw.collection(inSch(school,p)),batch:()=>raw.batch()};me=u.uid;mySid=(u.email||"").split("@")[0];
+  admin=owner1;
+  const noRead=()=>{$("gate").hidden=false;$("who").hidden=true;note("");$("gErr").textContent="지금 서버에서 정보를 읽지 못했어요. 인터넷을 확인하고 새로고침해 주세요. 계속 안 되면 오늘 무료 사용량이 끝난 것일 수 있어요. 한국 시간 오후 4~5시쯤 다시 열려요."};
+  if(!admin){try{admin=(await db.doc("admins/"+mySid).get()).exists}catch(e){if(e&&e.code!=="permission-denied")return noRead();admin=false}}
+  if(!admin){let ok=false;try{ok=(await db.doc("roster/"+mySid).get()).exists}catch(e){if(e&&e.code!=="permission-denied")return noRead()}
     if(!ok){sessionStorage.setItem("gMsg","가입 허용 명단에 없는 학번이에요. 조교에게 문의해 주세요.");fbAuth.signOut();return}}
-  db.doc("members/"+me).set({sid:mySid,...(pending||{}),seen:Date.now()},{merge:true}).catch(()=>{});pending=null;
-  live=true;apps=[];decs={};pubHolds={};inv=DEFAULT.slice();draft=null;members={};licMap={};admins={};licDraft=null;customPh={};customInfo={};roster={};route();note("");setWho();lockSid();
+  if(!owner1||isDku)db.doc("members/"+me).set({sid:mySid,...(pending||{}),seen:Date.now()},{merge:true}).catch(()=>{});pending=null;
+  live=true;apps=[];decs={};pubHolds={};inv=baseInv();draft=null;members={};licMap={};admins={};licDraft=null;customPh={};customInfo={};customAlias={};roster={};route();note("");setWho();lockSid();
   const got=new Set();
-  const timer=setTimeout(()=>{if(got.size<3)note("데이터를 아직 불러오지 못했어요. 네트워크를 확인해 주세요.")},10000);
+  const timer=setTimeout(()=>{if(got.size<3)note("⚠ 최신 데이터를 불러오지 못했어요. 지금 보이는 수량과 달력은 실제와 다를 수 있어요. 인터넷을 확인해 주세요. 계속 안 되면 오늘 무료 사용량이 끝난 것일 수 있고, 한국 시간 오후 4~5시쯤 다시 열려요.")},10000);
   const seen=(k,s)=>{if(!s.metadata.fromCache){got.add(k);if(got.size>=3){clearTimeout(timer);note("")}}};
   const fail=e=>{clearTimeout(timer);note(e&&e.code==="permission-denied"?"데이터를 읽을 권한이 없어요. 보안 규칙(firestore.rules)이 적용됐는지 확인해 주세요.":"데이터 연결이 끊겼어요. 페이지를 새로고침해 주세요.")};
-  db.doc("inventory/main").onSnapshot(s=>{const d=s.exists&&s.data();inv=d&&Array.isArray(d.items)?d.items.map(norm):DEFAULT.slice();if(!dirty())draft=null;seen("i",s);render()},fail);
-  db.doc("config/lic").onSnapshot(s=>{const d=s.exists&&s.data();licKeys=new Set(d&&Array.isArray(d.keys)?d.keys:DEFAULT_LIC);licDraft=null;render()},()=>{});
+  db.doc("inventory/main").onSnapshot(s=>{const d=s.exists&&s.data();inv=d&&Array.isArray(d.items)?d.items.map(norm):baseInv();if(!dirty())draft=null;seen("i",s);render()},fail);
+  db.doc("config/lic").onSnapshot(s=>{const d=s.exists&&s.data();licKeys=new Set(d&&Array.isArray(d.keys)?d.keys:baseLic());licDraft=null;render()},()=>{});
   db.collection("photos").onSnapshot(s=>{const m={};s.docs.forEach(doc=>{const d=doc.data();let k;try{k=decodeURIComponent(doc.id)}catch(e){return}if(d&&okUrl(d.data))m[k]={url:d.data}});customPh=m;render()},()=>{});
   if(admin){
     db.collection("admins").onSnapshot(s=>{const m={};s.docs.forEach(doc=>m[doc.id]=true);admins=m;if(view==="license")licView()},()=>{});
@@ -1530,11 +1958,21 @@ async function start(u,owner){
   }
   if(admin)db.collection("apps").onSnapshot(s=>{apps=s.docs.flatMap(doc=>{const d=doc.data()||{};return (Array.isArray(d.list)?d.list:[]).map(a=>({...a,uid:doc.id}))});seen("a",s);render()},fail);
   else db.doc("apps/"+me).onSnapshot(s=>{const d=s.exists&&s.data()||{};apps=(Array.isArray(d.list)?d.list:[]).map(a=>({...a,uid:me}));seen("a",s);render()},fail);
+  db.doc("config/cats").onSnapshot(s=>{const d=s.exists&&s.data();setMenus(d&&d.menus);render()},()=>{});
+  db.doc("config/alias").onSnapshot(s=>{const d=s.exists&&s.data();customAlias=d&&d.m||{}},()=>{});
   db.collection("info").onSnapshot(s=>{const m={};s.docs.forEach(doc=>{let k;try{k=decodeURIComponent(doc.id)}catch(e){return}const d=doc.data();if(d)m[k]=d});customInfo=m;if(view==="item"||view==="shop")render()},()=>{});
   db.collection("holds").onSnapshot(s=>{const m={};s.docs.forEach(doc=>{const d=doc.data();if(d)m[doc.id]={...d,rid:doc.id}});pubHolds=m;render()},()=>{});
   db.collection("decisions").onSnapshot(s=>{const m={};s.docs.forEach(doc=>{const d=doc.data();if(d)m[doc.id]={...d,rid:doc.id}});decs=m;seen("d",s);if(!document.querySelector("dialog[open]"))render();else header()},fail);
 }
 }
+
+/* installable app */
+{const b=document.getElementById("appGet"),alone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;let ask=null;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;b.hidden=false});
+addEventListener("appinstalled",()=>{b.hidden=true});
+if(!alone&&/iPhone|iPad|iPod/.test(navigator.userAgent))b.hidden=false;
+b.addEventListener("click",()=>{if(ask){ask.prompt();ask=null;b.hidden=true}else document.getElementById("dApp").showModal()})}
 </script>
 </body>
 </html>

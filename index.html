@@ -1697,7 +1697,7 @@ const grSplit=p=>p.merged||new Set(p.items.map(i=>i.m||0)).size>1||new Set(p.ite
 const grUnits=()=>products().flatMap(p=>grSplit(p)?p.items.map(i=>({c:p.c,t:label(i),it:[i]})):[{c:p.c,t:p.g,it:p.items}]);
 const grPanel=()=>{
   const us=grUnits(),by={};us.forEach(u=>(by[u.c]=by[u.c]||[]).push(u));
-  $("grT").innerHTML=GLV.slice(1).map(([k,l])=>`<button type="button" class="chip ${k===grLv?"on":""}" data-grt="${k}" aria-pressed="${k===grLv}">${l} ${us.filter(u=>grV(u.it[0])===k).length}</button>`).join("");
+  $("grT").innerHTML=GLV.slice(1).map(([k,l])=>`<button type="button" class="chip ${k===grLv?"on":""}" data-grt="${k}" aria-pressed="${k===grLv}">${l} (${us.filter(u=>grV(u.it[0])===k).length}개)</button>`).join("");
   $("grL").innerHTML=Object.entries(by).map(([c,l])=>`<h4>${esc(catL(c))}</h4>`+l.map(u=>{const v=grV(u.it[0]);return `<label><input type="checkbox" data-gri="${esc(u.it.map(i=>i.id).join("\n"))}" ${v===grLv?"checked":""}> <span>${esc(u.t)}${v&&v!==grLv?` <small class="grtag">${esc(glv(v))}</small>`:""}</span></label>`}).join("")).join("")||`<p class="hint">아직 장비가 없어요.</p>`;
   const n=grCount();$("grN").textContent=n?"저장하지 않은 변경이 있어요. 저장해야 반영돼요.":"";
 };
